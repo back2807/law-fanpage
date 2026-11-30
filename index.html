@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kế Hoạch Chi Phí & Bộ 3 Concept IP - Trang Pháp Luật</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#0f172a',
+                            900: '#0a0f1d',
+                            950: '#050811',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        owl: {
+                            light: '#e0e7ff',
+                            DEFAULT: '#4338ca',
+                            dark: '#312e81'
+                        },
+                        lion: {
+                            light: '#fef3c7',
+                            DEFAULT: '#d97706',
+                            dark: '#92400e'
+                        },
+                        eagle: {
+                            light: '#f1f5f9',
+                            DEFAULT: '#334155',
+                            dark: '#0f172a'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & Chart.js -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+        }
+        .gradient-border {
+            position: relative;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            padding: 2px;
+        }
+        .gradient-border-inner {
+            background: white;
+            border-radius: calc(1rem - 2px);
+        }
+        .dark .gradient-border-inner {
+            background: #0f172a;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; color: black !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 transition-colors duration-300">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-blue-700 via-indigo-600 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+                    <i class="fa-solid fa-scale-balanced text-xl"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold tracking-widest uppercase text-indigo-600 block">DỰ ÁN TRUYỀN THÔNG PHÁP LUẬT</span>
+                    <h1 class="text-lg font-extrabold tracking-tight text-slate-900">Chi Phí Vận Hành & Bộ IP Sáng Tạo</h1>
+                </div>
+            </div>
+
+            <!-- Nav Links -->
+            <nav class="hidden md:flex items-center space-x-1 lg:space-x-6 text-sm font-semibold text-slate-600">
+                <a href="#overview" class="hover:text-indigo-600 px-3 py-2 transition-colors">Tổng Quan</a>
+                <a href="#budget" class="hover:text-indigo-600 px-3 py-2 transition-colors">Dự Toán Chi Phí</a>
+                <a href="#ip-showcase" class="hover:text-indigo-600 px-3 py-2 transition-colors">Bộ 3 Concept IP</a>
+                <a href="#matrix" class="hover:text-indigo-600 px-3 py-2 transition-colors">Ma Trận So Sánh</a>
+                <a href="#pipeline" class="hover:text-indigo-600 px-3 py-2 transition-colors">Quy Trình AI Video</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center space-x-3">
+                <button onclick="window.print()" class="no-print inline-flex items-center space-x-2 text-xs font-semibold px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                    <i class="fa-solid fa-print"></i>
+                    <span class="hidden sm:inline">In / Xuất PDF</span>
+                </button>
+                <a href="#budget" class="inline-flex items-center space-x-2 text-xs font-bold px-4 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition">
+                    <span>103 Tr/Tháng</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="overview" class="relative overflow-hidden bg-gradient-to-b from-indigo-50/50 via-white to-slate-50 py-16 lg:py-24 border-b border-slate-200">
+        <div class="absolute inset-0 -z-10 bg-[radial-gradient(45rem_50rem_at_top,theme(colors.indigo.100),white)] opacity-60"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-indigo-100/80 text-indigo-800 text-xs font-semibold uppercase tracking-wider mb-4 border border-indigo-200">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Kế Hoạch Sản Xuất Nội Dung 90 Video / Tháng</span>
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+                    Xây Dựng Fanpage Pháp Luật 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-blue-600 to-amber-500">Đột Phá Với Bộ IP Độc Quyền</span>
+                </h2>
+                <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+                    Mô hình tự động hóa AI Video (<span class="font-semibold text-slate-800">Gemini, Claude, Seedance</span>) kết hợp thiết kế nhân vật nhận diện (IP) chuyên sâu. Biến các điều luật khô khan thành nội dung viral hấp dẫn, bảo vệ người thường và doanh nghiệp.
+                </p>
+            </div>
+
+            <!-- Key Metric Stats Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Stat 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-coins text-xl"></i>
+                    </div>
+                    <div class="text-3xl font-black text-slate-900 tracking-tight">103 <span class="text-lg font-bold text-slate-500">Tr/th</span></div>
+                    <p class="text-sm font-semibold text-slate-500 mt-1">Tổng ngân sách vận hành</p>
+                    <div class="mt-3 text-xs text-emerald-600 font-medium flex items-center">
+                        <i class="fa-solid fa-check mr-1.5"></i> Đã gồm 20tr ngân sách Ads
+                    </div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-clapperboard text-xl"></i>
+                    </div>
+                    <div class="text-3xl font-black text-slate-900 tracking-tight">90 <span class="text-lg font-bold text-slate-500">Video</span></div>
+                    <p class="text-sm font-semibold text-slate-500 mt-1">Sản lượng hoàn thiện / tháng</p>
+                    <div class="mt-3 text-xs text-blue-600 font-medium flex items-center">
+                        <i class="fa-solid fa-bolt mr-1.5"></i> 3 video/ngày (50s/video)
+                    </div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-microchip text-xl"></i>
+                    </div>
+                    <div class="text-3xl font-black text-slate-900 tracking-tight">4.500 <span class="text-lg font-bold text-slate-500">Giây</span></div>
+                    <p class="text-sm font-semibold text-slate-500 mt-1">Thời lượng AI Generation</p>
+                    <div class="mt-3 text-xs text-amber-600 font-medium flex items-center">
+                        <i class="fa-solid fa-shield-halved mr-1.5"></i> Cover 100% tỷ lệ gen hỏng
+                    </div>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-masks-theater text-xl"></i>
+                    </div>
+                    <div class="text-3xl font-black text-slate-900 tracking-tight">3 <span class="text-lg font-bold text-slate-500">Concepts</span></div>
+                    <p class="text-sm font-semibold text-slate-500 mt-1">Hệ sinh thái IP nhân vật</p>
+                    <div class="mt-3 text-xs text-indigo-600 font-medium flex items-center">
+                        <i class="fa-solid fa-paw mr-1.5"></i> Cú • Sư Tử • Đại Bàng
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: KẾ HOẠCH TÀI CHÍNH & DỰ TOÁN CHI PHÍ -->
+    <section id="budget" class="py-20 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 block">Kế hoạch ngân sách chi tiết</span>
+                    <h3 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">
+                        Dự Toán Chi Phí Sản Xuất & Vận Hành (1 Tháng)
+                    </h3>
+                    <p class="text-slate-600 mt-2 max-w-2xl">
+                        Mức chi phí tối ưu hóa bằng công nghệ AI thế hệ mới, cho phép sản xuất hàng loạt 90 video chuẩn chỉnh với giá thành chỉ <strong>~1.144.000 VNĐ / video hoàn thiện</strong>.
+                    </p>
+                </div>
+                <div class="mt-4 md:mt-0 flex items-center space-x-2">
+                    <span class="px-3.5 py-1.5 bg-indigo-50 text-indigo-700 text-xs font-bold rounded-lg border border-indigo-200">
+                        Cập nhật: T11/2026
+                    </span>
+                    <span class="px-3.5 py-1.5 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-lg border border-emerald-200">
+                        Giá trần (Maximum Covered)
+                    </span>
+                </div>
+            </div>
+
+            <!-- Grid 2 Cột: Bảng Chi Phí & Biểu Đồ Phân Bổ -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Bảng chi tiết 6 hạng mục (7 Cột) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-6 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <h4 class="font-bold text-slate-900 text-lg flex items-center space-x-2">
+                            <i class="fa-solid fa-list-check text-indigo-600"></i>
+                            <span>Bảng Bóc Tách Hạng Mục Chi Phí</span>
+                        </h4>
+                        <span class="text-xs font-bold text-slate-500 uppercase">Đơn vị: VNĐ</span>
+                    </div>
+
+                    <div class="divide-y divide-slate-100">
+                        <!-- Item 1: AI Video -->
+                        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between hover:bg-slate-50/80 transition group">
+                            <div class="flex items-start space-x-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center space-x-2">
+                                        <h5 class="font-bold text-slate-900">Chi phí AI Video (Gemini, Claude, Seedance)</h5>
+                                        <span class="bg-indigo-100 text-indigo-800 text-[10px] font-extrabold px-2 py-0.5 rounded">61.2%</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1">
+                                        Đơn giá: <span class="font-semibold text-slate-700">$0.538 / giây</span>. Tổng 90 video x 50s = 4.500s.
+                                    </p>
+                                    <p class="text-xs text-amber-600 mt-0.5 font-medium">
+                                        <i class="fa-solid fa-circle-exclamation mr-1"></i> Giá maximum đã bao gồm đệm rủi ro cả các lần gen hỏng/thử nghiệm lại của AI.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="mt-3 sm:mt-0 text-right shrink-0">
+                                <div class="text-lg font-black text-indigo-600">63.000.000 đ</div>
+                                <span class="text-[11px] text-slate-400">700.000 đ/video</span>
+                            </div>
+                        </div>
+
+                        <!-- Item 2: Ngân sách Ads -->
+                        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between hover:bg-slate-50/80 transition group">
+                            <div class="flex items-start space-x-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-bullhorn"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center space-x-2">
+                                        <h5 class="font-bold text-slate-900">Ngân sách chạy Ads (Facebook / TikTok / Reels)</h5>
+                                        <span class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2 py-0.5 rounded">19.4%</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1">
+                                        Phân phối video viral, tăng lượt follow chất lượng cao, kéo khách hàng tiềm năng inbox.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="mt-3 sm:mt-0 text-right shrink-0">
+                                <div class="text-lg font-black text-emerald-600">20.000.000 đ</div>
+                                <span class="text-[11px] text-slate-400">~666.000 đ/ngày</span>
+                            </div>
+                        </div>
+
+                        <!-- Item 3: Nhân sự Content -->
+                        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between hover:bg-slate-50/80 transition group">
+                            <div class="flex items-start space-x-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-pen-nib"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center space-x-2">
+                                        <h5 class="font-bold text-slate-900">Nhân sự Content Kịch bản (Part-time)</h5>
+                                        <span class="bg-blue-100 text-blue-800 text-[10px] font-extrabold px-2 py-0.5 rounded">9.7%</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1">
+                                        2 nhân sự content luật part-time (5.000.000 đ x 2). Phụ trách 3 kịch bản/ngày & kiểm tra pháp lý.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="mt-3 sm:mt-0 text-right shrink-0">
+                                <div class="text-lg font-black text-slate-900">10.000.000 đ</div>
+                                <span class="text-[11px] text-slate-400">5.000.000 đ x 2</span>
+                            </div>
+                        </div>
+
+                        <!-- Item 4: Nhân sự Edit -->
+                        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between hover:bg-slate-50/80 transition group">
+                            <div class="flex items-start space-x-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-scissors"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center space-x-2">
+                                        <h5 class="font-bold text-slate-900">Nhân sự Edit / Hậu kỳ Video</h5>
+                                        <span class="bg-violet-100 text-violet-800 text-[10px] font-extrabold px-2 py-0.5 rounded">4.9%</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1">
+                                        Cắt ghép nhịp, sync âm thanh/voice, chèn hiệu ứng sfx, phụ đề kinetic typography bắt mắt.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="mt-3 sm:mt-0 text-right shrink-0">
+                                <div class="text-lg font-black text-slate-900">5.000.000 đ</div>
+                                <span class="text-[11px] text-slate-400">1 Nhân sự editor</span>
+                            </div>
+                        </div>
+
+                        <!-- Item 5: Setup IP Ban Đầu -->
+                        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between hover:bg-slate-50/80 transition group">
+                            <div class="flex items-start space-x-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-palette"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center space-x-2">
+                                        <h5 class="font-bold text-slate-900">Setup IP Ban Đầu (Character Sheet & LoRA)</h5>
+                                        <span class="bg-amber-100 text-amber-800 text-[10px] font-extrabold px-2 py-0.5 rounded">4.9%</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1">
+                                        Demo trước character sheet, chuẩn hóa bảng biểu cảm góc mặt, train model nhận diện đồng nhất.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="mt-3 sm:mt-0 text-right shrink-0">
+                                <div class="text-lg font-black text-slate-900">5.000.000 đ</div>
+                                <span class="text-[11px] text-slate-400">Chi phí đầu tư IP</span>
+                            </div>
+                        </div>
+
+                        <!-- Item 6: Phần mềm -->
+                        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between hover:bg-slate-50/80 transition group">
+                            <div class="flex items-start space-x-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center space-x-2">
+                                        <h5 class="font-bold text-slate-900">Phần Mềm Bản Quyền (CapCut, Adobe, Canva)</h5>
+                                        <span class="bg-rose-100 text-rose-800 text-[10px] font-extrabold px-2 py-0.5 rounded">1.9%</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1">
+                                        Tài khoản CapCut Pro, Adobe Creative Cloud, Canva Pro phục vụ thiết kế thumbnail & biên tập.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="mt-3 sm:mt-0 text-right shrink-0">
+                                <div class="text-lg font-black text-slate-900">2.000.000 đ</div>
+                                <span class="text-[11px] text-slate-400">Chi phí công cụ</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Footer Tổng Cộng -->
+                    <div class="p-6 bg-indigo-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-semibold uppercase text-indigo-300 tracking-wider">TỔNG NGÂN SÁCH DỰ KIẾN (1 THÁNG)</span>
+                            <div class="text-sm text-indigo-200 mt-0.5">Cam kết sản lượng: <strong>90 Video 50s hoàn chỉnh</strong></div>
+                        </div>
+                        <div class="text-left sm:text-right">
+                            <div class="text-3xl font-black text-amber-400 tracking-tight">103.000.000 đ</div>
+                            <div class="text-xs text-indigo-200 mt-0.5">Tương đương ~1.144.000 đ / video hoàn thiện</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột Biểu Đồ & Phân Tích Hiệu Suất Đầu Tư (5 Cột) -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- Biểu đồ Chart.js -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h4 class="font-bold text-slate-900 text-base mb-4 flex items-center justify-between">
+                            <span>Tỷ Trọng Phân Bổ Ngân Sách</span>
+                            <i class="fa-solid fa-chart-pie text-indigo-600"></i>
+                        </h4>
+                        <div class="relative w-full h-64 flex items-center justify-center">
+                            <canvas id="budgetChart"></canvas>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs mt-4 pt-4 border-t border-slate-100">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-indigo-600 shrink-0"></span>
+                                <span class="text-slate-600 truncate">AI Video: 61.2%</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span>
+                                <span class="text-slate-600 truncate">Quảng cáo Ads: 19.4%</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-blue-500 shrink-0"></span>
+                                <span class="text-slate-600 truncate">Nhân sự Content: 9.7%</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-amber-500 shrink-0"></span>
+                                <span class="text-slate-600 truncate">Setup IP: 4.9%</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-purple-500 shrink-0"></span>
+                                <span class="text-slate-600 truncate">Nhân sự Edit: 4.9%</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500 shrink-0"></span>
+                                <span class="text-slate-600 truncate">Phần mềm Tool: 1.9%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card So sánh Hiệu Quả Truyền Thống vs AI Pipeline -->
+                    <div class="bg-gradient-to-br from-indigo-50 to-blue-50/50 p-6 rounded-2xl border border-indigo-100 shadow-sm">
+                        <h4 class="font-bold text-slate-900 text-sm flex items-center space-x-2 text-indigo-900">
+                            <i class="fa-solid fa-chart-line text-indigo-600"></i>
+                            <span>Hiệu Quả Đột Phá So Với Sản Xuất Truyền Thống</span>
+                        </h4>
+                        <div class="mt-4 space-y-3 text-xs">
+                            <div class="flex justify-between items-center py-2 border-b border-indigo-100/80">
+                                <span class="text-slate-600">Cách làm truyền thống (Quay + Diễn viên):</span>
+                                <span class="font-bold text-red-600">~5tr - 10tr / video</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-indigo-100/80">
+                                <span class="text-slate-600">Mô hình AI Video + IP Độc Quyền:</span>
+                                <span class="font-bold text-emerald-600">~1.14tr / video</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2">
+                                <span class="text-slate-700 font-semibold">Tốc độ phủ sóng:</span>
+                                <span class="font-bold text-indigo-700">3 Video Mỗi Ngày (Gấp 10 lần)</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-white/80 rounded-xl text-xs text-slate-600 leading-relaxed border border-indigo-100">
+                            <i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>
+                            <strong>Tài sản thương hiệu:</strong> Sau 1 tháng, ngoài 90 video đã phân phối, doanh nghiệp sở hữu vĩnh viễn <strong>Bộ IP nhân vật đã chuẩn hóa (Character Sheet)</strong> và tệp khách hàng từ ngân sách 20tr Ads.
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: BỘ 3 CONCEPT IP SÁNG TẠO -->
+    <section id="ip-showcase" class="py-20 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 block">Định Hình Nhận Diện Thương Hiệu</span>
+                <h3 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight mt-2">
+                    Bộ 3 Concept IP Độc Quyền
+                </h3>
+                <p class="text-slate-600 mt-3 text-base">
+                    Mỗi nhân vật được định vị với tính cách, thị giác, thế giới quan và tệp khán giả mục tiêu riêng biệt.
+                </p>
+
+                <!-- Navigation Tabs -->
+                <div class="inline-flex p-1.5 bg-slate-200/80 rounded-2xl mt-8 max-w-full overflow-x-auto">
+                    <button onclick="switchTab('concept1')" id="tab-btn-concept1" class="tab-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 bg-white text-indigo-700 shadow-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                        <span>Concept 1: Cú Đêm</span>
+                    </button>
+                    <button onclick="switchTab('concept2')" id="tab-btn-concept2" class="tab-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 text-slate-600 hover:text-slate-900 flex items-center space-x-2">
+                        <i class="fa-solid fa-shield-cat"></i>
+                        <span>Concept 2: Sư Tử</span>
+                    </button>
+                    <button onclick="switchTab('concept3')" id="tab-btn-concept3" class="tab-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 text-slate-600 hover:text-slate-900 flex items-center space-x-2">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Concept 3: Đại Bàng</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==================== CONCEPT 1: CÚ (OWL) ==================== -->
+            <div id="concept1" class="concept-content block transition-all duration-300">
+                <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xl overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        
+                        <!-- Cột Trái: Ảnh IP lớn (5 Cột) -->
+                        <div class="lg:col-span-5 bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 p-8 flex flex-col justify-between text-white relative overflow-hidden group">
+                            <div class="absolute -right-16 -top-16 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                            
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3 py-1 rounded-full bg-indigo-500/30 text-indigo-300 text-xs font-bold uppercase tracking-wider border border-indigo-400/30">
+                                        Concept 01 • Mass Public
+                                    </span>
+                                    <span class="text-xs text-indigo-200 font-medium">Phong cách: 2D Vector / Duolingo Flat</span>
+                                </div>
+                                <h4 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                                    Luật Sư Cú Đêm (The Night Owl Lawyer)
+                                </h4>
+                                <p class="text-xs text-indigo-200/80 mt-1">
+                                    Người bạn đồng hành gỡ rối pháp lý cho giới trẻ và gia đình
+                                </p>
+                            </div>
+
+                            <!-- Image Container -->
+                            <div class="my-6 relative rounded-2xl overflow-hidden border border-indigo-500/30 shadow-2xl bg-slate-950/40">
+                                <picture>
+                                    <source srcset="IP_image/owl_thumb.webp" type="image/webp">
+                                    <img src="IP_image/owl.png" alt="Luật Sư Cú Đêm IP" class="w-full h-auto object-cover transform group-hover:scale-105 transition duration-500">
+                                </picture>
+                                <a href="IP_image/owl.png" target="_blank" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-black/60 hover:bg-black/80 backdrop-blur text-white text-xs font-semibold flex items-center space-x-1.5 transition">
+                                    <i class="fa-solid fa-expand"></i>
+                                    <span>Xem ảnh HD</span>
+                                </a>
+                            </div>
+
+                            <!-- Logline Callout -->
+                            <div class="p-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/15">
+                                <p class="text-xs italic text-indigo-100 leading-relaxed">
+                                    <i class="fa-solid fa-quote-left text-indigo-400 mr-1.5 text-sm"></i>
+                                    "Tại tòa nhà không bao giờ tắt đèn giữa lòng thành phố, một vị luật sư Cú Đêm với cặp kính tròn và cốc cà phê đặc luôn thức trắng để 'dịch' những điều luật khô khan thành lá chắn sinh tồn cho người bình thường trước khi họ đặt bút ký."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Cột Phải: Chi Tiết Hồ Sơ Nhân Vật & Worldbuilding (7 Cột) -->
+                        <div class="lg:col-span-7 p-6 sm:p-10 space-y-6">
+                            
+                            <!-- Selling Point Banner -->
+                            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-start space-x-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-md shadow-amber-500/20">
+                                    <i class="fa-solid fa-fire text-lg"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">Điểm Độc Nhất (Key Selling Point)</span>
+                                    <p class="text-sm font-bold text-slate-900 mt-0.5">
+                                        Biến các điều khoản luật dài 3 trang giấy thành 1 bức tranh 4 khung hoặc video 30 giây dễ hiểu như xem hoạt hình.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Target & Painpoints -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                    <div class="flex items-center space-x-2 text-indigo-600 font-bold text-xs uppercase tracking-wider mb-2">
+                                        <i class="fa-solid fa-users"></i>
+                                        <span>Tệp Khán Giả Chính</span>
+                                    </div>
+                                    <ul class="text-xs text-slate-700 space-y-1.5">
+                                        <li class="flex items-center space-x-2">
+                                            <i class="fa-solid fa-check text-indigo-500 text-[10px]"></i>
+                                            <span><strong>Người đi làm trẻ (22–35 tuổi)</strong></span>
+                                        </li>
+                                        <li class="flex items-center space-x-2">
+                                            <i class="fa-solid fa-check text-indigo-500 text-[10px]"></i>
+                                            <span><strong>Freelancer, Người làm tự do</strong></span>
+                                        </li>
+                                        <li class="flex items-center space-x-2">
+                                            <i class="fa-solid fa-check text-indigo-500 text-[10px]"></i>
+                                            <span><strong>Chủ shop online nhỏ, Gen Z khởi nghiệp</strong></span>
+                                        </li>
+                                        <li class="flex items-center space-x-2">
+                                            <i class="fa-solid fa-check text-indigo-500 text-[10px]"></i>
+                                            <span><strong>Gia đình trẻ mua nhà / thuê trọ</strong></span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                    <div class="flex items-center space-x-2 text-rose-600 font-bold text-xs uppercase tracking-wider mb-2">
+                                        <i class="fa-solid fa-triangle-exclamation"></i>
+                                        <span>Nỗi Đau Khách Hàng (Pain Point)</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        Sợ ký nhầm hợp đồng lao động, hợp đồng thuê trọ, vay mượn dính bẫy tài chính. Nhưng lại <strong>rất ngại hỏi luật sư</strong> vì sợ tốn phí tư vấn đắt đỏ và sợ nghe những từ ngữ pháp lý khô khan, khó hiểu.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Tạo hình & Tính Cách -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                    <div class="flex items-center space-x-2 text-slate-900 font-bold text-xs uppercase tracking-wider mb-2">
+                                        <i class="fa-solid fa-vest text-indigo-600"></i>
+                                        <span>Tạo Hình & Phong Cách</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        Cú phong cách <strong>2D vector nét đậm, mảng màu phẳng (tương tự Duolingo)</strong>. Đôi mắt to tròn sau cặp kính gọng tròn/vuông khổ lớn, lông màu xanh navy hoặc nâu trầm. Mặc áo sơ mi trắng, đeo cà vạt hơi lệch, tay luôn cầm cuộn văn bản luật.
+                                    </p>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                    <div class="flex items-center space-x-2 text-slate-900 font-bold text-xs uppercase tracking-wider mb-2">
+                                        <i class="fa-solid fa-brain text-amber-500"></i>
+                                        <span>Tính Cách & Giọng Điệu</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        <strong>Điềm tĩnh, thông thái, gãy gọn và dễ hiểu</strong>. Có chút hài hước "cà khịa" nhẹ nhàng, thức khuya cùng Gen Z nhưng luôn giữ tấm lòng bao dung, đứng về phía người yếu thế.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Thế giới quan & Mối quan hệ -->
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-4">
+                                <div>
+                                    <div class="flex items-center space-x-2 text-slate-900 font-bold text-xs uppercase tracking-wider mb-1">
+                                        <i class="fa-solid fa-building-columns text-indigo-600"></i>
+                                        <span>Thế Giới Quan (Worldbuilding)</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        Văn phòng luật trên tầng cao nhất một tòa nhà cổ kính giữa thành phố. Xung quanh là kệ sách luật cao chạm trần, đèn bàn ánh sáng vàng ấm áp và những chồng hồ sơ bay lơ lửng khi có gió lùa. Mở cửa 24/7 nhưng nhộn nhịp nhất lúc nửa đêm.
+                                    </p>
+                                </div>
+
+                                <div class="pt-3 border-t border-slate-200">
+                                    <div class="flex items-center space-x-2 text-slate-900 font-bold text-xs uppercase tracking-wider mb-2">
+                                        <i class="fa-solid fa-network-wired text-indigo-600"></i>
+                                        <span>Mối Quan Hệ Nhân Vật</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                        <div class="p-3 bg-white rounded-xl border border-slate-200">
+                                            <span class="font-bold text-indigo-700 block mb-0.5">🐶 Trợ lý Cún:</span>
+                                            Nhiệt tình, tốt bụng, hay hoảng hốt, đại diện góc nhìn ngây thơ của người dân <em>(VD: Nhắn tin đòi nợ trên Facebook có bị đi tù không?)</em>.
+                                        </div>
+                                        <div class="p-3 bg-white rounded-xl border border-slate-200">
+                                            <span class="font-bold text-indigo-700 block mb-0.5">👤 Khách Hàng Đời Thực:</span>
+                                            Các tình huống quen thuộc: sinh viên bị quỵt lương làm thêm, mua cọc nhà dính quy hoạch treo, bị quấy rối qua tin nhắn rác.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== CONCEPT 2: SƯ TỬ (LION) ==================== -->
+            <div id="concept2" class="concept-content hidden transition-all duration-300">
+                <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xl overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        
+                        <!-- Cột Trái: Ảnh IP lớn (5 Cột) -->
+                        <div class="lg:col-span-5 bg-gradient-to-br from-amber-950 via-slate-900 to-amber-900 p-8 flex flex-col justify-between text-white relative overflow-hidden group">
+                            <div class="absolute -right-16 -top-16 w-64 h-64 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                            
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3 py-1 rounded-full bg-amber-500/30 text-amber-300 text-xs font-bold uppercase tracking-wider border border-amber-400/30">
+                                        Concept 02 • B2B & Startup
+                                    </span>
+                                    <span class="text-xs text-amber-200 font-medium">Phong cách: 2D Vector / 3D Executive</span>
+                                </div>
+                                <h4 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                                    Sư Tử Thương Trường (The Lion Corporate Shield)
+                                </h4>
+                                <p class="text-xs text-amber-200/80 mt-1">
+                                    Lá chắn pháp lý vững vàng cho doanh nghiệp & nhà sáng lập
+                                </p>
+                            </div>
+
+                            <!-- Image Container -->
+                            <div class="my-6 relative rounded-2xl overflow-hidden border border-amber-500/30 shadow-2xl bg-slate-950/40">
+                                <picture>
+                                    <source srcset="IP_image/lion_thumb.webp" type="image/webp">
+                                    <img src="IP_image/lion.png" alt="Sư Tử Thương Trường IP" class="w-full h-auto object-cover transform group-hover:scale-105 transition duration-500">
+                                </picture>
+                                <a href="IP_image/lion.png" target="_blank" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-black/60 hover:bg-black/80 backdrop-blur text-white text-xs font-semibold flex items-center space-x-1.5 transition">
+                                    <i class="fa-solid fa-expand"></i>
+                                    <span>Xem ảnh HD</span>
+                                </a>
+                            </div>
+
+                            <!-- Logline Callout -->
+                            <div class="p-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/15">
+                                <p class="text-xs italic text-amber-100 leading-relaxed">
+                                    <i class="fa-solid fa-quote-left text-amber-400 mr-1.5 text-sm"></i>
+                                    "Giữa thương trường đầy rẫy những cái bẫy vô hình, Sư Tử với cái đầu lạnh và trái tim nóng đứng ra giúp những người làm kinh doanh chân chính bảo vệ thành quả của mình bằng sức mạnh của pháp luật."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Cột Phải: Chi Tiết Hồ Sơ Nhân Vật & Worldbuilding (7 Cột) -->
+                        <div class="lg:col-span-7 p-6 sm:p-10 space-y-6">
+                            
+                            <!-- Selling Point Banner -->
+                            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-start space-x-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-md shadow-amber-600/20">
+                                    <i class="fa-solid fa-shield-halved text-lg"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">Điểm Độc Nhất (Key Selling Point)</span>
+                                    <p class="text-sm font-bold text-slate-900 mt-0.5">
+                                        Mang lại cảm giác được che chở, uy quyền, danh dự và sự an tâm tuyệt đối trước mọi sóng gió thương trường.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Target & Painpoints -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                    <div class="flex items-center space-x-2 text-amber-600 font-bold text-xs uppercase tracking-wider mb-2">
+                                        <i class="fa-solid fa-briefcase"></i>
+                                        <span>Tệp Khán Giả Chính</span>
+                                    </div>
+                                    <ul class="text-xs text-slate-700 space-y-1.5">
+                                        <li class="flex items-center space-x-2">
+                                            <i class="fa-solid fa-check text-amber-500 text-[10px]"></i>
+                                            <span><strong>Chủ doanh nghiệp vừa & nhỏ (SME)</strong></span>
+                                        </li>
+                                        <li class="flex items-center space-x-2">
+                                            <i class="fa-solid fa-check text-amber-500 text-[10px]"></i>
+                                            <span><strong>Founder startup, Co-founder</strong></span>
+                                        </li>
+                                        <li class="flex items-center space-x-2">
+                                            <i class="fa-solid fa-check text-amber-500 text-[10px]"></i>
+                                            <span><strong>Quản lý cấp trung, Giám đốc điều hành</strong></span>
+                                        </li>
+                                        <li class="flex items-center space-x-2">
+                                            <i class="fa-solid fa-check text-amber-500 text-[10px]"></i>
+                                            <span><strong>Chủ chuỗi kinh doanh, Nhà nhượng quyền</strong></span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                    <div class="flex items-center space-x-2 text-rose-600 font-bold text-xs uppercase tracking-wider mb-2">
+                                        <i class="fa-solid fa-circle-exclamation"></i>
+                                        <span>Nỗi Đau Khách Hàng (Pain Point)</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        Ám ảnh rủi ro pháp lý khi mở rộng kinh doanh: <strong>nhân sự kiện tụng, đối tác lật kèo hợp đồng, tranh chấp cổ phần giữa các sáng lập viên, rắc rối quyết toán thuế và tranh chấp bản quyền / sở hữu trí tuệ</strong>.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Tạo hình & Tính Cách -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                    <div class="flex items-center space-x-2 text-slate-900 font-bold text-xs uppercase tracking-wider mb-2">
+                                        <i class="fa-solid fa-user-tie text-amber-600"></i>
+                                        <span>Tạo Hình & Phong Cách</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        Sư tử phong cách <strong>2D vector hoặc 3D chỉn chu</strong>. Bờm vàng nâu được chải gọn gàng lịch lãm, đeo kính tri thức, đồng hồ đeo tay cao cấp, vest xanh than hoặc xám tro. Dáng đứng uy nghiêm, mắt kiên định nhưng có nụ cười ấm áp tạo sự tin cậy.
+                                    </p>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                    <div class="flex items-center space-x-2 text-slate-900 font-bold text-xs uppercase tracking-wider mb-2">
+                                        <i class="fa-solid fa-hand-holding-heart text-amber-600"></i>
+                                        <span>Tính Cách & Giọng Điệu</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        <strong>Uy quyền, điềm đạm, nhìn xa trông rộng</strong>. Rất ân cần và kiên nhẫn đồng hành cùng các startup và doanh nghiệp nhỏ, bảo vệ thành quả của những người làm ăn chân chính.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Thế giới quan & Mối quan hệ -->
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-4">
+                                <div>
+                                    <div class="flex items-center space-x-2 text-slate-900 font-bold text-xs uppercase tracking-wider mb-1">
+                                        <i class="fa-solid fa-city text-amber-600"></i>
+                                        <span>Thế Giới Quan (Worldbuilding)</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        Văn phòng luật sư sang trọng tại tầng thượng tòa tháp tài chính, nhìn thẳng ra khu trung tâm tài chính sầm uất. Chiếc bàn họp gỗ nguyên khối lớn và bộ cân công lý bằng đồng sáng bóng. Không gian mang phong thái hiện đại, chuyên nghiệp đỉnh cao.
+                                    </p>
+                                </div>
+
+                                <div class="pt-3 border-t border-slate-200">
+                                    <div class="flex items-center space-x-2 text-slate-900 font-bold text-xs uppercase tracking-wider mb-2">
+                                        <i class="fa-solid fa-users-viewfinder text-amber-600"></i>
+                                        <span>Mối Quan Hệ Nhân Vật</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                        <div class="p-3 bg-white rounded-xl border border-slate-200">
+                                            <span class="font-bold text-amber-800 block mb-0.5">🐆 Thư ký Báo Đốm:</span>
+                                            Nhanh nhẹn, sắc sảo, siêu nhạy số liệu, chuyên xử lý các ca phức tạp về thuế, nhân sự và điều khoản thương mại quốc tế.
+                                        </div>
+                                        <div class="p-3 bg-white rounded-xl border border-slate-200">
+                                            <span class="font-bold text-amber-800 block mb-0.5">🦊 Gian Thương / Đối Thủ:</span>
+                                            Luật sư đối thủ gian xảo hoặc đối tác làm ăn bất lương chuyên cài cắm các điều khoản bẫy nhằm thâu tóm công ty non trẻ.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== CONCEPT 3: ĐẠI BÀNG (EAGLE) ==================== -->
+            <div id="concept3" class="concept-content hidden transition-all duration-300">
+                <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xl overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        
+                        <!-- Cột Trái: Ảnh IP lớn (5 Cột) -->
+                        <div class="lg:col-span-5 bg-gradient-to-br from-slate-950 via-zinc-900 to-slate-900 p-8 flex flex-col justify-between text-white relative overflow-hidden group">
+                            <div class="absolute -right-16 -top-16 w-64 h-64 bg-slate-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                            
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3 py-1 rounded-full bg-slate-700/60 text-slate-200 text-xs font-bold uppercase tracking-wider border border-slate-500/40">
+                                        Concept 03 • True Crime & Investigation
+                                    </span>
+                                    <span class="text-xs text-slate-300 font-medium">Phong cách: Webtoon / Semi-realistic Noir</span>
+                                </div>
+                                <h4 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                                    Đại Bàng Truy Vết (The Eagle Investigator)
+                                </h4>
+                                <p class="text-xs text-slate-400 mt-1">
+                                    Chuyên gia bóc tách đại án, chống lừa đảo công nghệ & truy vết sự thật
+                                </p>
+                            </div>
+
+                            <!-- Image Container -->
+                            <div class="my-6 relative rounded-2xl overflow-hidden border border-slate-700 shadow-2xl bg-black/60">
+                                <picture>
+                                    <source srcset="IP_image/eagle_thumb.webp" type="image/webp">
+                                    <img src="IP_image/eagle.png" alt="Đại Bàng Truy Vết IP" class="w-full h-auto object-cover transform group-hover:scale-105 transition duration-500">
+                                </picture>
+                                <a href="IP_image/eagle.png" target="_blank" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-black/60 hover:bg-black/80 backdrop-blur text-white text-xs font-semibold flex items-center space-x-1.5 transition">
+                                    <i class="fa-solid fa-expand"></i>
+                                    <span>Xem ảnh HD</span>
+                                </a>
+                            </div>
+
+                            <!-- Logline Callout -->
+                            <div class="p-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/15">
+                                <p class="text-xs italic text-slate-200 leading-relaxed">
+                                    <i class="fa-solid fa-quote-left text-slate-400 mr-1.5 text-sm"></i>
+                                    "Từ tầm nhìn bao quát trên bầu trời cao, Đại Bàng lao xuống từng kẽ hở của những vụ án mờ ám, bóc trần sự thật và truy vết đến cùng để không một kẻ lách luật nào có thể thoát tội."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Cột Phải: Chi Tiết Hồ Sơ Nhân Vật & Worldbuilding (7 Cột) -->
+                        <div class="lg:col-span-7 p-6 sm:p-10 space-y-6">
+                            
+                            <!-- Selling Point Banner -->
+                            <div class="p-4 rounded-2xl bg-slate-100 border border-slate-300 flex items-start space-x-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-md shadow-slate-900/20">
+                                    <i class="fa-solid fa-fingerprint text-lg text-amber-400"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-800">Điểm Độc Nhất (Key Selling Point)</span>
+                                    <p class="text-sm font-bold text-slate-900 mt-0.5">
+                                        Cấu trúc nội dung dạng phá án / bóc tách hồ sơ mật gay cấn, đánh trúng tâm lý tò mò cực đại và khát khao công lý của người xem.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Target & Painpoints -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                    <div class="flex items-center space-x-2 text-slate-900 font-bold text-xs uppercase tracking-wider mb-2">
+                                        <i class="fa-solid fa-bullseye text-indigo-600"></i>
+                                        <span>Tệp Khán Giả Chính</span>
+                                    </div>
+                                    <ul class="text-xs text-slate-700 space-y-1.5">
+                                        <li class="flex items-center space-x-2">
+                                            <i class="fa-solid fa-check text-slate-900 text-[10px]"></i>
+                                            <span><strong>Nhà đầu tư cá nhân (Chứng khoán, BĐS, Crypto)</strong></span>
+                                        </li>
+                                        <li class="flex items-center space-x-2">
+                                            <i class="fa-solid fa-check text-slate-900 text-[10px]"></i>
+                                            <span><strong>Người đang vướng tranh chấp dân sự / tài sản</strong></span>
+                                        </li>
+                                        <li class="flex items-center space-x-2">
+                                            <i class="fa-solid fa-check text-slate-900 text-[10px]"></i>
+                                            <span><strong>Khán giả theo dõi tin nóng, đại án, phóng sự</strong></span>
+                                        </li>
+                                        <li class="flex items-center space-x-2">
+                                            <i class="fa-solid fa-check text-slate-900 text-[10px]"></i>
+                                            <span><strong>Người tìm kiếm giải pháp phòng chống lừa đảo mạng</strong></span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                    <div class="flex items-center space-x-2 text-rose-600 font-bold text-xs uppercase tracking-wider mb-2">
+                                        <i class="fa-solid fa-circle-radiation"></i>
+                                        <span>Nỗi Đau Khách Hàng (Pain Point)</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        Cảm giác <strong>hoang mang trước ma trận tin tức giả</strong>, các thủ đoạn lừa đảo công nghệ cao tinh vi, mất tiền oan không biết cầu cứu ai và luôn muốn sự thật được phơi bày đến tận cùng.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Tạo hình & Tính Cách -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                    <div class="flex items-center space-x-2 text-slate-900 font-bold text-xs uppercase tracking-wider mb-2">
+                                        <i class="fa-solid fa-mask text-slate-800"></i>
+                                        <span>Tạo Hình & Phong Cách</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        Đại bàng phong cách <strong>Webtoon / Semi-realistic cao cấp</strong>. Đại bàng đầu trắng/nâu, mắt vàng sắc lạnh như tia chớp, áo sơ mi trắng xắn tay áo gọn gàng, đeo huy hiệu luật sư, khoác hờ áo măng tô dài phong trần. Bàn làm việc luôn có kính lúp hoặc bút máy ký tên sắc bén.
+                                    </p>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                    <div class="flex items-center space-x-2 text-slate-900 font-bold text-xs uppercase tracking-wider mb-2">
+                                        <i class="fa-solid fa-crosshairs text-slate-800"></i>
+                                        <span>Tính Cách & Giọng Điệu</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        <strong>Sắc bén, quyết đoán, nói ít làm nhiều, không đùa cợt</strong>. Đi thẳng vào bản chất vụ việc, phân tích logic đanh thép khiến kẻ gian phải khiếp sợ.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Thế giới quan & Mối quan hệ -->
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-4">
+                                <div>
+                                    <div class="flex items-center space-x-2 text-slate-900 font-bold text-xs uppercase tracking-wider mb-1">
+                                        <i class="fa-solid fa-door-closed text-slate-800"></i>
+                                        <span>Thế Giới Quan (Worldbuilding)</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        Văn phòng thám tử tư kết hợp kho lưu trữ hồ sơ mật tối mật. Nổi bật là tấm bảng kính dán đầy ảnh hiện trường và sợi chỉ đỏ kết nối các manh mối. Ánh sáng le lói xuyên qua rèm cửa sổ tạo không khí Noir căng thẳng và cuốn hút tột bậc.
+                                    </p>
+                                </div>
+
+                                <div class="pt-3 border-t border-slate-200">
+                                    <div class="flex items-center space-x-2 text-slate-900 font-bold text-xs uppercase tracking-wider mb-2">
+                                        <i class="fa-solid fa-skull-crossbones text-slate-800"></i>
+                                        <span>Mối Quan Hệ Nhân Vật</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                                        <div class="p-3 bg-white rounded-xl border border-slate-200">
+                                            <span class="font-bold text-slate-900 block mb-0.5">🐈‍⬛ DA Mèo Đen:</span>
+                                            Data Analyst ngồi sau 3-4 màn hình, chuyên đào bới án lệ ngầm và lịch sử rửa tiền.
+                                        </div>
+                                        <div class="p-3 bg-white rounded-xl border border-slate-200">
+                                            <span class="font-bold text-slate-900 block mb-0.5">👤 Khách Hàng Giấu Mặt:</span>
+                                            Chỉ xuất hiện bóng lưng hoặc ngồi trong vùng tối, mang theo những tài liệu tuyệt mật.
+                                        </div>
+                                        <div class="p-3 bg-white rounded-xl border border-slate-200">
+                                            <span class="font-bold text-rose-700 block mb-0.5">🦎 Villain Tắc Kè (Rango):</span>
+                                            Mặc vest lịch lãm nhưng là trùm cuối biến hóa khôn lường giật dây các phi vụ lách luật.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 3: MA TRẬN SO SÁNH & ĐỊNH HƯỚNG CHIẾN LƯỢC -->
+    <section id="matrix" class="py-20 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 block">Phân Tích Chiến Lược</span>
+                <h3 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">
+                    Ma Trận So Sánh & Tiềm Năng Chuyển Đổi
+                </h3>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                    Đánh giá tương quan giữa 3 Concept để tối ưu hóa hiệu quả của ngân sách 103 triệu/tháng.
+                </p>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-slate-50 text-slate-800 uppercase text-[11px] font-bold border-b border-slate-200">
+                        <tr>
+                            <th class="py-4 px-6">Tiêu Chí Đánh Giá</th>
+                            <th class="py-4 px-6 text-indigo-700 bg-indigo-50/50">Concept 1: Cú Đêm (Owl)</th>
+                            <th class="py-4 px-6 text-amber-700 bg-amber-50/50">Concept 2: Sư Tử (Lion)</th>
+                            <th class="py-4 px-6 text-slate-900 bg-slate-100/50">Concept 3: Đại Bàng (Eagle)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                        <tr>
+                            <td class="py-4 px-6 font-bold text-slate-900 bg-slate-50/30">Tệp Khán Giả Mục Tiêu</td>
+                            <td class="py-4 px-6 font-medium">Người trẻ (22-35t), Freelancer, Chủ shop, Thuê nhà</td>
+                            <td class="py-4 px-6 font-medium">Chủ doanh nghiệp SME, Founder startup, Quản lý</td>
+                            <td class="py-4 px-6 font-medium">Nhà đầu tư cá nhân, Độc giả thích án lệ, Tin nóng</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-6 font-bold text-slate-900 bg-slate-50/30">Tiềm Năng Viral Hữu Cơ</td>
+                            <td class="py-4 px-6">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                                    Cực Cao (9.5/10)
+                                </span>
+                                <div class="text-[11px] text-slate-500 mt-1">Dễ chia sẻ cho bạn bè/người thân khi ký hợp đồng</div>
+                            </td>
+                            <td class="py-4 px-6">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">
+                                    Trung Bình - Cao (7.5/10)
+                                </span>
+                                <div class="text-[11px] text-slate-500 mt-1">Tập trung vào cộng đồng doanh nhân/group kinh doanh</div>
+                            </td>
+                            <td class="py-4 px-6">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                                    Rất Cao (9.0/10)
+                                </span>
+                                <div class="text-[11px] text-slate-500 mt-1">Nội dung phá án/drama lôi cuốn người xem xem hết video</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-6 font-bold text-slate-900 bg-slate-50/30">Độ Khó Khi Gen AI Video</td>
+                            <td class="py-4 px-6">
+                                <span class="font-bold text-emerald-600">Thấp - Ổn định</span>
+                                <div class="text-[11px] text-slate-500 mt-1">Nét vẽ 2D phẳng ít bị lỗi biến dạng khung hình</div>
+                            </td>
+                            <td class="py-4 px-6">
+                                <span class="font-bold text-amber-600">Trung bình</span>
+                                <div class="text-[11px] text-slate-500 mt-1">Cần đồng nhất bờm sư tử và trang phục suit</div>
+                            </td>
+                            <td class="py-4 px-6">
+                                <span class="font-bold text-indigo-600">Khá cao</span>
+                                <div class="text-[11px] text-slate-500 mt-1">Semi-realistic đòi hỏi prompt kỹ thuật cao & LoRA chuẩn</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-6 font-bold text-slate-900 bg-slate-50/30">Tỷ Lệ Chuyển Đổi Dịch Vụ Luật</td>
+                            <td class="py-4 px-6">
+                                <span class="font-bold text-slate-900">Khối lượng lớn, giá trị nhỏ</span>
+                                <div class="text-[11px] text-slate-500 mt-1">Tư vấn hợp đồng cá nhân, mẫu hợp đồng (500k - 3tr)</div>
+                            </td>
+                            <td class="py-4 px-6">
+                                <span class="font-bold text-emerald-600">Giá trị hợp đồng cực lớn</span>
+                                <div class="text-[11px] text-slate-500 mt-1">Dịch vụ luật sư nội bộ, tư vấn M&A (15tr - 100tr+/tháng)</div>
+                            </td>
+                            <td class="py-4 px-6">
+                                <span class="font-bold text-indigo-600">Tranh chấp lớn, vụ việc riêng</span>
+                                <div class="text-[11px] text-slate-500 mt-1">Tranh chấp tài sản, thu hồi nợ, đại diện tố tụng</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-6 font-bold text-slate-900 bg-slate-50/30">Đề Xuất Lộ Trình Áp Dụng</td>
+                            <td class="py-4 px-6">
+                                <span class="font-extrabold text-indigo-600">Giai đoạn 1 (Tháng 1-2)</span>
+                                <div class="text-[11px] text-slate-600 mt-0.5">Bùng nổ tương tác, tăng 50.000 - 100.000 follower nhanh nhất</div>
+                            </td>
+                            <td class="py-4 px-6">
+                                <span class="font-extrabold text-amber-600">Giai đoạn 2 (Tháng 3-4)</span>
+                                <div class="text-[11px] text-slate-600 mt-0.5">Xây dựng tệp khách B2B trả tiền cao và uy tín thương hiệu</div>
+                            </td>
+                            <td class="py-4 px-6">
+                                <span class="font-extrabold text-slate-900">Chiến dịch Special / Cuối tuần</span>
+                                <div class="text-[11px] text-slate-600 mt-0.5">Dành cho series phóng sự dài tập và bóc phốt lừa đảo</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Gợi ý Chiến Lược "Vũ Trụ Chung Pháp Luật" -->
+            <div class="mt-8 p-6 rounded-2xl bg-gradient-to-r from-indigo-900 via-slate-900 to-indigo-950 text-white shadow-lg">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="space-y-2">
+                        <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black uppercase tracking-wider">
+                            Chiến Lược Đề Xuất Đỉnh Cao
+                        </span>
+                        <h4 class="text-xl sm:text-2xl font-black">Xây Dựng "Vũ Trụ Pháp Luật Thành Phố" (Law Cinematic Universe)</h4>
+                        <p class="text-xs sm:text-sm text-indigo-200 max-w-3xl leading-relaxed">
+                            Không cần phải chọn duy nhất 1 nhân vật và bỏ 2 nhân vật còn lại! Cả 3 nhân vật có thể cùng tồn tại trong 1 thế giới: <strong>Cú Đêm</strong> đại diện cho bàn làm việc tầng trệt tiếp dân; <strong>Sư Tử</strong> là người sáng lập văn phòng tầng áp mái đối thoại với các chủ tịch tập đoàn; còn <strong>Đại Bàng</strong> là đối tác điều tra đặc biệt phụ trách những vụ án hóc búa. Các video crossover (nhân vật gặp nhau) sẽ tạo ra cơn sốt bàn tán cực lớn!
+                        </p>
+                    </div>
+                    <div class="shrink-0">
+                        <a href="#pipeline" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-md transition block text-center">
+                            Xem Quy Trình AI Video
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 4: QUY TRÌNH SẢN XUẤT 90 VIDEO/THÁNG BẰNG AI -->
+    <section id="pipeline" class="py-20 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 block">Dây Chuyền Tự Động Hóa</span>
+                <h3 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight mt-2">
+                    Quy Trình Sản Xuất 90 Video / Tháng
+                </h3>
+                <p class="text-slate-600 mt-3 text-base">
+                    Sự kết hợp hoàn hảo giữa <strong>Trí tuệ nhân tạo (AI)</strong> và <strong>Đội ngũ nhân sự tinh gọn</strong> (2 Content + 1 Editor).
+                </p>
+            </div>
+
+            <!-- 5 Steps Flow -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                
+                <!-- Step 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-black flex items-center justify-center text-sm mb-4">
+                        01
+                    </div>
+                    <h5 class="font-bold text-slate-900 text-sm mb-1">Kịch Bản & Luật Đời Thường</h5>
+                    <div class="text-[11px] font-semibold text-indigo-600 uppercase mb-2">Claude 3.5 & Gemini</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Nhân sự Content dùng Claude + Gemini để nghiên cứu điều luật thực tế, chuyển hóa thành kịch bản 50s với cấu trúc Hook - Story - Solution.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 font-black flex items-center justify-center text-sm mb-4">
+                        02
+                    </div>
+                    <h5 class="font-bold text-slate-900 text-sm mb-1">Character Sheet & Prompt</h5>
+                    <div class="text-[11px] font-semibold text-blue-600 uppercase mb-2">LoRA & Consistent Seeds</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Sử dụng bộ nhận diện 5tr ban đầu để khóa khuôn mặt và tạo hình nhân vật (Cú/Sư tử/Đại bàng), tránh hiện tượng lệch mặt giữa các cảnh.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+                    <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 font-black flex items-center justify-center text-sm mb-4">
+                        03
+                    </div>
+                    <h5 class="font-bold text-slate-900 text-sm mb-1">Sinh Chuyển Động AI Video</h5>
+                    <div class="text-[11px] font-semibold text-purple-600 uppercase mb-2">Seedance ($0.538/s)</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Render 4.500 giây video mỗi tháng. Ngân sách 63 triệu đã bao gồm đệm dự phòng các shot gen lại để đảm bảo video đạt chất lượng điện ảnh.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+                    <div class="w-10 h-10 rounded-xl bg-violet-100 text-violet-700 font-black flex items-center justify-center text-sm mb-4">
+                        04
+                    </div>
+                    <h5 class="font-bold text-slate-900 text-sm mb-1">Hậu Kỳ, Lồng Tiếng & SFX</h5>
+                    <div class="text-[11px] font-semibold text-violet-600 uppercase mb-2">CapCut Pro & Adobe</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Editor ráp cảnh, chèn giọng đọc AI cảm xúc hoặc lồng tiếng nghệ sĩ, gõ phụ đề kinetic nổi bật từng từ khóa pháp luật quan trọng.
+                    </p>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-black flex items-center justify-center text-sm mb-4">
+                        05
+                    </div>
+                    <h5 class="font-bold text-slate-900 text-sm mb-1">Đăng Đa Kênh & Chạy Ads</h5>
+                    <div class="text-[11px] font-semibold text-emerald-600 uppercase mb-2">20 Tr Ngân Sách Ads</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Đều đặn 3 video/ngày lên Facebook Reels, TikTok và YouTube Shorts. Đẩy mạnh ngân sách 20 triệu vào các video có tín hiệu viral cao.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Demo Script Template -->
+            <div class="mt-12 bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
+                <div class="flex items-center space-x-3 mb-6">
+                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                    <h4 class="text-lg font-bold text-slate-900">Mẫu Kịch Bản 50 Giây Demo: "Bẫy Đặt Cọc Mua Nhà" (Concept Luật Sư Cú Đêm)</h4>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <span class="font-bold text-indigo-700 block mb-1">00s - 05s: The Hook (Gây Chú Ý)</span>
+                        <p class="text-slate-600 italic">
+                            "Đừng vội đặt bút ký nếu thấy 3 chữ này trong hợp đồng cọc nhà, kẻo mất trắng 500 triệu mà không thể kiện ai!"
+                        </p>
+                        <div class="mt-2 text-[11px] text-slate-400">Hình ảnh: Cú Đêm đẩy kính lóe sáng, tiếng gõ bàn dứt khoát.</div>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <span class="font-bold text-indigo-700 block mb-1">06s - 35s: The Trap & Law (Bóc Tách Điều Luật)</span>
+                        <p class="text-slate-600 italic">
+                            "Trợ lý Cún ôm đầu hoảng hốt khi khách hàng bị chủ nhà quỵt cọc vì dòng chữ 'tiền giữ chỗ không hoàn lại'. Cú Đêm lật cuộn văn bản luật, giải thích Điều 328 Bộ luật Dân sự..."
+                        </p>
+                        <div class="mt-2 text-[11px] text-slate-400">Hình ảnh: Biểu đồ trực quan hóa hợp đồng thành tranh 2 khung dễ hiểu.</div>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <span class="font-bold text-indigo-700 block mb-1">36s - 50s: The Shield & CTA (Giải Pháp & Kêu Gọi)</span>
+                        <p class="text-slate-600 italic">
+                            "Nhớ thêm ngay điều khoản phạt cọc gấp đôi này vào trước khi chuyển tiền! Theo dõi Cú Đêm để mang lá chắn luật sư trong túi áo bạn mỗi ngày!"
+                        </p>
+                        <div class="mt-2 text-[11px] text-slate-400">Hình ảnh: Cú Đêm nâng cốc cà phê chào khán giả, hiện nút Follow.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-white py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-amber-500 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-scale-balanced text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="font-extrabold text-base tracking-tight">Kế Hoạch Fanpage Pháp Luật 4.0</div>
+                        <div class="text-xs text-slate-400">Sở Hữu Trí Tuệ (IP) & Tự Động Hóa Video Bằng AI</div>
+                    </div>
+                </div>
+
+                <div class="text-center md:text-right text-xs text-slate-400 space-y-1">
+                    <div>Tổng Ngân Sách: <span class="font-bold text-amber-400">103.000.000 VNĐ / Tháng</span></div>
+                    <div>Sản lượng cam kết: <span class="font-bold text-slate-200">90 Video 50s / Tháng</span></div>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-slate-800/80 text-center text-xs text-slate-500">
+                &copy; 2026 Kế Hoạch Vận Hành Trang Pháp Luật. Toàn bộ hình ảnh & tài liệu nhân vật thuộc bản quyền dự án.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Tab Switcher for 3 Concepts
+        function switchTab(conceptId) {
+            // Hide all contents
+            const contents = document.querySelectorAll('.concept-content');
+            contents.forEach(c => {
+                c.classList.add('hidden');
+                c.classList.remove('block');
+            });
+
+            // Show selected
+            const target = document.getElementById(conceptId);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.add('block');
+            }
+
+            // Update Tab Button Styles
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+
+            const activeBtn = document.getElementById('tab-btn-' + conceptId);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-white', 'text-indigo-700', 'shadow-sm');
+                activeBtn.classList.remove('text-slate-600');
+            }
+        }
+
+        // Render Donut Chart with Chart.js
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('budgetChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        'AI Video (Gemini/Claude/Seedance)',
+                        'Ngân sách chạy Ads',
+                        'Nhân sự Content Part-time',
+                        'Setup IP ban đầu',
+                        'Nhân sự Edit video',
+                        'Phần mềm (CapCut/Adobe/Canva)'
+                    ],
+                    datasets: [{
+                        data: [63, 20, 10, 5, 5, 2],
+                        backgroundColor: [
+                            '#4f46e5', // Indigo
+                            '#10b981', // Emerald
+                            '#3b82f6', // Blue
+                            '#f59e0b', // Amber
+                            '#a855f7', // Purple
+                            '#f43f5e'  // Rose
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const val = context.raw;
+                                    const percentage = ((val / 103) * 100).toFixed(1);
+                                    return ` ${context.label}: ${val} triệu (${percentage}%)`;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '68%'
+                }
+            });
+        });
+    </script>
+</body>
+</html>
