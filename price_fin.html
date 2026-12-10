@@ -28,14 +28,17 @@
 
     <!-- Phần đầu trang -->
     <header class="bg-[#10243e] text-white border-b-4 border-[#b48a3e] shadow-md">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-5">
             <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
                 <div class="bg-white/95 rounded-xl p-2.5 border-2 border-[#b48a3e] shadow-md shrink-0">
-                    <img src="Web%20b%C3%A1o%20gi%C3%A1/image/Cong%20Minh%20logo.png" alt="Logo Văn phòng Công Minh" class="h-36 sm:h-44 w-auto object-contain">
+                    <img src="Web%20b%C3%A1o%20gi%C3%A1/image/Cong%20Minh%20logo.png" alt="Logo Văn phòng Công Minh" class="h-32 sm:h-40 w-auto object-contain">
                 </div>
                 <div>
                     <p class="text-xs uppercase tracking-[0.18em] text-[#d4af37] font-semibold">Đề xuất và báo giá chính thức</p>
-                    <h1 class="font-serif-title text-xl sm:text-2xl font-bold tracking-tight text-white mt-1">Xây dựng nhân vật đại diện và phát triển kênh truyền thông</h1>
+                    <h1 class="font-serif-title text-xl sm:text-2xl font-bold tracking-tight text-white mt-1">
+                        Xây dựng nhân vật đại diện và phát triển kênh truyền thông
+                    </h1>
+                    <p class="text-sm text-slate-300 mt-1">Văn phòng Thi hành án dân sự Công Minh</p>
                 </div>
             </div>
 
@@ -48,139 +51,53 @@
         </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-10">
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
 
-        <!-- Thư ngỏ và tóm tắt -->
-        <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-10 print-shadow-none">
-            <div class="border-b border-slate-200 pb-6 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <!-- Chọn gói báo giá -->
+        <section class="no-print bg-white rounded-xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Chọn gói dịch vụ để xem chi tiết</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="package-tabs">
+                <!-- Render bằng JS -->
+            </div>
+        </section>
+
+        <!-- 3 CHỈ SỐ QUAN TRỌNG ĐẶT LÊN ĐẦU TIÊN (Tổng ngân sách, Tổng tiến độ, Tỷ lệ thanh toán) -->
+        <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8 print-shadow-none">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5 mb-6">
                 <div>
-                    <span class="inline-block px-3 py-1 rounded bg-[#10243e]/5 text-[#10243e] text-xs font-bold uppercase tracking-wider mb-3">
-                        Bảng dự toán chi phí theo giai đoạn
+                    <span class="inline-block px-3 py-1 rounded bg-[#10243e]/5 text-[#10243e] text-xs font-bold uppercase tracking-wider mb-2" id="active-pkg-badge">
+                        Gói 1: Cơ bản
                     </span>
-                    <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-[#10243e] leading-snug">
-                        Giải pháp truyền thông pháp luật đa kênh
+                    <h2 class="font-serif-title text-xl sm:text-2xl font-bold text-[#10243e]" id="active-pkg-subtitle">
+                        Khởi tạo kênh, nhân vật 2D tối giản và video ngắn cơ bản
                     </h2>
                 </div>
-                <div class="text-sm text-slate-500 sm:text-right">
-                    <p>Đơn vị tiền tệ: <strong class="text-slate-700">VNĐ</strong></p>
-                    <p>Lộ trình dự kiến: <strong class="text-slate-700">5 tháng</strong></p>
-                </div>
+                <button onclick="openVideoModal()" class="no-print inline-flex items-center space-x-2.5 px-5 py-3 rounded-xl bg-[#10243e] hover:bg-[#1a365d] text-white text-sm font-bold transition shadow-md cursor-pointer shrink-0">
+                    <svg class="w-5 h-5 text-[#d4af37]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <span>Xem video mẫu trực tiếp</span>
+                </button>
             </div>
 
-            <p class="text-base text-slate-700 leading-relaxed">
-                Kính gửi Quý Văn phòng, bảng báo giá dưới đây tổng hợp chi tiết các hạng mục công việc theo hai giai đoạn triển khai, bao gồm: <strong>Giai đoạn xây dựng chiến lược</strong> và <strong>Giai đoạn vận hành, duy trì và mở rộng fanpage Facebook</strong>.
-            </p>
-
-            <!-- 3 thẻ tóm tắt nhanh -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
-                <div class="p-5 rounded-xl bg-[#f8f7f4] border border-slate-200">
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Giai đoạn 1: Chiến lược (1 tháng)</p>
-                    <p class="text-2xl sm:text-3xl font-bold text-[#10243e] mt-2">11.820.000 <span class="text-base font-semibold text-slate-500">đ</span></p>
-                    <p class="text-sm text-slate-600 mt-1.5">Nghiên cứu thị trường, chiến lược nội dung, hồ sơ và tạo hình nhân vật.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="p-6 rounded-xl bg-[#10243e] text-white border border-[#10243e]">
+                    <p class="text-xs font-bold uppercase tracking-wider text-[#d4af37]">Tổng ngân sách</p>
+                    <p class="text-3xl sm:text-4xl font-bold text-white mt-2" id="kpi-budget">97.019.000 đ</p>
+                    <p class="text-sm text-slate-300 mt-2" id="kpi-budget-note">Bao gồm phí dịch vụ và ngân sách quảng cáo</p>
                 </div>
 
-                <div class="p-5 rounded-xl bg-[#f8f7f4] border border-slate-200">
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Giai đoạn 2: Vận hành fanpage</p>
-                    <p class="text-2xl sm:text-3xl font-bold text-[#10243e] mt-2">31.770.000 <span class="text-base font-semibold text-slate-500">đ/tháng</span></p>
-                    <p class="text-sm text-slate-600 mt-1.5">20 kịch bản, 16 video ngắn, 10 bài viết và quản trị fanpage.</p>
+                <div class="p-6 rounded-xl bg-[#f8f7f4] border border-slate-200">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Tổng tiến độ hoàn thành dự án</p>
+                    <p class="text-3xl sm:text-4xl font-bold text-[#10243e] mt-2" id="kpi-progress">91 ngày</p>
+                    <p class="text-sm text-slate-600 mt-2">Triển khai liên tục trong 3 tháng</p>
                 </div>
 
-                <div class="p-5 rounded-xl bg-[#10243e] text-white border border-[#10243e]">
-                    <p class="text-xs font-bold uppercase tracking-wider text-[#d4af37]">Tổng cộng toàn dự án (5 tháng)</p>
-                    <p class="text-2xl sm:text-3xl font-bold text-white mt-2">180.150.000 <span class="text-base font-normal text-slate-300">đ</span></p>
-                    <p class="text-sm text-slate-300 mt-1.5">Chi phí trung bình mỗi tháng: <strong>36.030.000 đ</strong>.</p>
+                <div class="p-6 rounded-xl bg-[#f8f7f4] border border-slate-200">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Tỷ lệ thanh toán gắn với các giai đoạn</p>
+                    <p class="text-3xl sm:text-4xl font-bold text-[#10243e] mt-2" id="kpi-payment">20 / 50 / 30</p>
+                    <p class="text-sm text-slate-600 mt-2">Chia làm 3 đợt theo tiến độ nghiệm thu</p>
                 </div>
-            </div>
-        </section>
-
-        <!-- BẢNG TỔNG KẾT TOÀN DỰ ÁN -->
-        <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none">
-            <div class="px-6 sm:px-8 py-5 bg-[#10243e] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#d4af37]">Tổng hợp ngân sách</span>
-                    <h3 class="text-lg sm:text-xl font-bold">TỔNG KẾT CHI PHÍ CÁC GIAI ĐOẠN</h3>
-                </div>
-                <div class="text-sm sm:text-base font-semibold text-[#d4af37]">
-                    Trung bình: 36.030.000 VNĐ/tháng
-                </div>
-            </div>
-
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm uppercase tracking-wider border-b border-slate-200">
-                            <th class="py-4 px-5 font-bold min-w-[220px]">Giai đoạn triển khai</th>
-                            <th class="py-4 px-5 font-bold text-center">Thời gian</th>
-                            <th class="py-4 px-5 font-bold text-right">Phí dịch vụ (VNĐ)</th>
-                            <th class="py-4 px-5 font-bold text-right">Ngân sách quảng cáo (VNĐ)</th>
-                            <th class="py-4 px-5 font-bold text-right">Tổng cộng (VNĐ)</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200 text-sm sm:text-base text-slate-700">
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-4 px-5 font-bold text-[#10243e]">Giai đoạn 1: Xây dựng chiến lược</td>
-                            <td class="py-4 px-5 text-center">1 tháng</td>
-                            <td class="py-4 px-5 text-right whitespace-nowrap">11.820.000</td>
-                            <td class="py-4 px-5 text-right whitespace-nowrap text-slate-400">0</td>
-                            <td class="py-4 px-5 text-right font-bold text-[#10243e] whitespace-nowrap">11.820.000</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-4 px-5 font-bold text-[#10243e]">Giai đoạn 2: Vận hành fanpage</td>
-                            <td class="py-4 px-5 text-center">1 tháng</td>
-                            <td class="py-4 px-5 text-right whitespace-nowrap">31.770.000</td>
-                            <td class="py-4 px-5 text-right whitespace-nowrap text-slate-400">0</td>
-                            <td class="py-4 px-5 text-right font-bold text-[#10243e] whitespace-nowrap">31.770.000</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-4 px-5 font-bold text-[#10243e]">Giai đoạn 2: Duy trì và mở rộng fanpage</td>
-                            <td class="py-4 px-5 text-center">3 tháng</td>
-                            <td class="py-4 px-5 text-right whitespace-nowrap">106.560.000</td>
-                            <td class="py-4 px-5 text-right whitespace-nowrap">30.000.000</td>
-                            <td class="py-4 px-5 text-right font-bold text-[#10243e] whitespace-nowrap">136.560.000</td>
-                        </tr>
-                    </tbody>
-                    <tfoot>
-                        <tr class="bg-[#f8f7f4] border-t-2 border-[#10243e]/20">
-                            <td class="py-4 px-5 font-bold text-[#10243e] text-base uppercase">TỔNG CỘNG TOÀN DỰ ÁN</td>
-                            <td class="py-4 px-5 text-center font-semibold text-[#10243e]">5 tháng</td>
-                            <td class="py-4 px-5 text-right font-bold text-[#10243e] whitespace-nowrap">150.150.000</td>
-                            <td class="py-4 px-5 text-right font-bold text-[#10243e] whitespace-nowrap">30.000.000</td>
-                            <td class="py-4 px-5 text-right font-black text-[#10243e] text-lg whitespace-nowrap">180.150.000 đ</td>
-                        </tr>
-                        <tr class="bg-[#10243e] text-white">
-                            <td colspan="4" class="py-3.5 px-5 text-right font-semibold text-sm uppercase tracking-wider text-[#d4af37]">
-                                Chi phí trung bình mỗi tháng
-                            </td>
-                            <td class="py-3.5 px-5 text-right font-bold text-lg text-[#d4af37] whitespace-nowrap">
-                                36.030.000 đ
-                            </td>
-                        </tr>
-                    </tfoot>
-                </table>
-            </div>
-        </section>
-
-        <!-- KÊNH NỘI DUNG THAM KHẢO MẪU -->
-        <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8 print-shadow-none">
-            <div class="border-b border-slate-200 pb-4 mb-5">
-                <span class="text-xs font-bold uppercase tracking-wider text-[#b48a3e]">Tài liệu tham khảo trực quan</span>
-                <h3 class="font-serif-title text-lg sm:text-xl font-bold text-[#10243e] mt-1">Kênh nội dung tham khảo mẫu</h3>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <a href="https://www.youtube.com/@CuThongThai" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-[#f8f7f4] border border-slate-200 hover:border-[#b48a3e] hover:bg-white transition group">
-                    <div>
-                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Nội dung mẫu 1</p>
-                        <p class="text-base font-bold text-[#10243e] mt-0.5 group-hover:text-[#b48a3e] transition">youtube.com/@CuThongThai</p>
-                    </div>
-                    <span class="text-sm font-semibold text-[#10243e] group-hover:translate-x-0.5 transition">Xem kênh &rarr;</span>
-                </a>
-                <a href="https://www.youtube.com/@MoToNoTV" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-[#f8f7f4] border border-slate-200 hover:border-[#b48a3e] hover:bg-white transition group">
-                    <div>
-                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Nội dung mẫu 2</p>
-                        <p class="text-base font-bold text-[#10243e] mt-0.5 group-hover:text-[#b48a3e] transition">youtube.com/@MoToNoTV</p>
-                    </div>
-                    <span class="text-sm font-semibold text-[#10243e] group-hover:translate-x-0.5 transition">Xem kênh &rarr;</span>
-                </a>
             </div>
         </section>
 
@@ -188,11 +105,11 @@
         <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none">
             <div class="px-6 sm:px-8 py-5 bg-[#10243e] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#d4af37]">Chi tiết hạng mục</span>
-                    <h3 class="text-lg sm:text-xl font-bold">GIAI ĐOẠN 1: XÂY DỰNG CHIẾN LƯỢC (1 THÁNG)</h3>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-[#d4af37]">Giai đoạn 1</span>
+                    <h3 class="text-lg sm:text-xl font-bold">XÂY DỰNG CHIẾN LƯỢC VÀ VẬN HÀNH TRANG (THÁNG 1)</h3>
                 </div>
-                <div class="text-sm sm:text-base font-semibold text-[#d4af37]">
-                    Tổng cộng: 11.820.000 VNĐ
+                <div class="text-sm sm:text-base font-semibold text-[#d4af37]" id="gd1-header-total">
+                    Tổng cộng: 17.999.000 VNĐ
                 </div>
             </div>
 
@@ -210,75 +127,15 @@
                             <th class="py-4 px-4 font-bold text-right">Thành tiền</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-200 text-sm text-slate-700">
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-4 px-4 text-center font-semibold text-slate-500">1.1</td>
-                            <td class="py-4 px-4 font-bold text-[#10243e]">Nghiên cứu thị trường và khán giả mục tiêu</td>
-                            <td class="py-4 px-4 text-slate-600 leading-relaxed">Phân tích nhóm khách hàng trọng tâm, khảo sát cách tiếp cận truyền thông ngành luật và thừa phát lại, cùng các điểm khách hàng vướng mắc</td>
-                            <td class="py-4 px-4 text-center whitespace-nowrap">7 ngày</td>
-                            <td class="py-4 px-4 text-slate-600">1 báo cáo nghiên cứu thị trường và chân dung khán giả</td>
-                            <td class="py-4 px-3 text-center font-medium">1</td>
-                            <td class="py-4 px-4 text-right whitespace-nowrap">1.000.000</td>
-                            <td class="py-4 px-4 text-right font-bold text-[#10243e] whitespace-nowrap">1.000.000</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-4 px-4 text-center font-semibold text-slate-500">1.2</td>
-                            <td class="py-4 px-4 font-bold text-[#10243e]">Chiến lược nội dung và lộ trình xây kênh (fanpage Facebook và kênh YouTube)</td>
-                            <td class="py-4 px-4 text-slate-600 leading-relaxed">Xây dựng định vị thương hiệu Công Minh, phân bổ các tuyến nội dung, lập kế hoạch tăng trưởng 3 tháng cho fanpage và định hướng mở rộng YouTube.</td>
-                            <td class="py-4 px-4 text-center whitespace-nowrap">7 ngày</td>
-                            <td class="py-4 px-4 text-slate-600">1 tài liệu chiến lược nội dung và kế hoạch triển khai đa kênh</td>
-                            <td class="py-4 px-3 text-center font-medium">1</td>
-                            <td class="py-4 px-4 text-right whitespace-nowrap">1.000.000</td>
-                            <td class="py-4 px-4 text-right font-bold text-[#10243e] whitespace-nowrap">1.000.000</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-4 px-4 text-center font-semibold text-slate-500">1.3</td>
-                            <td class="py-4 px-4 font-bold text-[#10243e]">Xây dựng hồ sơ nhân vật và thế giới quan</td>
-                            <td class="py-4 px-4 text-slate-600 leading-relaxed">Định hình tính cách nhân vật đại diện, xây dựng bối cảnh, hệ thống nhân vật vệ tinh, quy tắc ngôn ngữ</td>
-                            <td class="py-4 px-4 text-center whitespace-nowrap">5 ngày</td>
-                            <td class="py-4 px-4 text-slate-600">1 hồ sơ nhân vật và thế giới quan</td>
-                            <td class="py-4 px-3 text-center font-medium">1</td>
-                            <td class="py-4 px-4 text-right whitespace-nowrap">1.570.000</td>
-                            <td class="py-4 px-4 text-right font-bold text-[#10243e] whitespace-nowrap">1.570.000</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-4 px-4 text-center font-semibold text-slate-500">1.4</td>
-                            <td class="py-4 px-4 font-bold text-[#10243e]">Thiết kế tạo hình nhân vật</td>
-                            <td class="py-4 px-4 text-slate-600 leading-relaxed">Thiết kế tạo hình 2D tối giản dễ diễn hoạt; bao gồm 03 góc nhìn, 06 biểu cảm đặc trưng và bộ vật phẩm nhận diện (túi đựng máy in di động, trang phục, logo Công Minh). Bàn giao file gốc.</td>
-                            <td class="py-4 px-4 text-center whitespace-nowrap">7 ngày</td>
-                            <td class="py-4 px-4 text-slate-600">1 bộ file thiết kế nhân vật và hệ thống biểu cảm</td>
-                            <td class="py-4 px-3 text-center font-medium">1</td>
-                            <td class="py-4 px-4 text-right whitespace-nowrap">3.850.000</td>
-                            <td class="py-4 px-4 text-right font-bold text-[#10243e] whitespace-nowrap">3.850.000</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-4 px-4 text-center font-semibold text-slate-500">1.5</td>
-                            <td class="py-4 px-4 font-bold text-[#10243e]">Thiết lập và tối ưu fanpage</td>
-                            <td class="py-4 px-4 text-slate-600 leading-relaxed">Thiết kế ảnh đại diện, ảnh bìa, cài đặt thông tin giới thiệu, nút kêu gọi hành động</td>
-                            <td class="py-4 px-4 text-center whitespace-nowrap">4 ngày</td>
-                            <td class="py-4 px-4 text-slate-600">Kênh truyền thông Facebook hoàn thiện nhận diện</td>
-                            <td class="py-4 px-3 text-center font-medium">1</td>
-                            <td class="py-4 px-4 text-right whitespace-nowrap">900.000</td>
-                            <td class="py-4 px-4 text-right font-bold text-[#10243e] whitespace-nowrap">900.000</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-4 px-4 text-center font-semibold text-slate-500">1.7</td>
-                            <td class="py-4 px-4 font-bold text-[#10243e]">Giám sát chuyên môn và điều phối giai đoạn chiến lược</td>
-                            <td class="py-4 px-4 text-slate-600 leading-relaxed">Quản lý tiến độ toàn bộ giai đoạn 1; tổ chức họp rà soát chuyên môn, nghiệm thu chất lượng tài liệu và thiết kế</td>
-                            <td class="py-4 px-4 text-center whitespace-nowrap">30 ngày</td>
-                            <td class="py-4 px-4 text-slate-400">-</td>
-                            <td class="py-4 px-3 text-center font-medium">1</td>
-                            <td class="py-4 px-4 text-right whitespace-nowrap">3.500.000</td>
-                            <td class="py-4 px-4 text-right font-bold text-[#10243e] whitespace-nowrap">3.500.000</td>
-                        </tr>
+                    <tbody class="divide-y divide-slate-200 text-sm text-slate-700" id="gd1-tbody">
                     </tbody>
                     <tfoot>
                         <tr class="bg-[#f8f7f4] border-t-2 border-[#10243e]/20">
                             <td colspan="7" class="py-4 px-4 text-right font-bold text-[#10243e] text-base uppercase">
                                 Tổng chi phí giai đoạn 1
                             </td>
-                            <td class="py-4 px-4 text-right font-black text-[#10243e] text-lg whitespace-nowrap">
-                                11.820.000 đ
+                            <td class="py-4 px-4 text-right font-black text-[#10243e] text-lg whitespace-nowrap" id="gd1-footer-total">
+                                17.999.000 đ
                             </td>
                         </tr>
                     </tfoot>
@@ -286,15 +143,15 @@
             </div>
         </section>
 
-        <!-- CHI TIẾT GIAI ĐOẠN 2: VẬN HÀNH FANPAGE -->
+        <!-- CHI TIẾT GIAI ĐOẠN 2 -->
         <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none">
             <div class="px-6 sm:px-8 py-5 bg-[#10243e] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                    <span class="text-xs font-semibold uppercase tracking-widest text-[#d4af37]">Chi tiết hạng mục</span>
-                    <h3 class="text-lg sm:text-xl font-bold">GIAI ĐOẠN 2: VẬN HÀNH FANPAGE FACEBOOK (1 THÁNG)</h3>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-[#d4af37]">Giai đoạn 2</span>
+                    <h3 class="text-lg sm:text-xl font-bold">ĐƯA NHÂN VẬT VÀO NỘI DUNG VÀ CHẠY THỬ QUẢNG CÁO (MỖI THÁNG)</h3>
                 </div>
-                <div class="text-sm sm:text-base font-semibold text-[#d4af37]">
-                    Tổng cộng: 31.770.000 VNĐ
+                <div class="text-sm sm:text-base font-semibold text-[#d4af37]" id="gd2-header-total">
+                    Tổng cộng: 29.510.000 VNĐ/tháng
                 </div>
             </div>
 
@@ -312,75 +169,15 @@
                             <th class="py-4 px-4 font-bold text-right">Thành tiền</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-200 text-sm text-slate-700">
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-4 px-4 text-center font-semibold text-slate-500">2.1</td>
-                            <td class="py-4 px-4 font-bold text-[#10243e]">Lập kế hoạch nội dung và viết kịch bản chi tiết</td>
-                            <td class="py-4 px-4 text-slate-600 leading-relaxed">Lập bảng kế hoạch chủ đề tháng, nghiên cứu tình huống thực tế, chi tiết hóa kịch bản video và tuyến bài đăng</td>
-                            <td class="py-4 px-4 text-slate-600">Kế hoạch tháng và 20 kịch bản chi tiết</td>
-                            <td class="py-4 px-3 text-center">Kịch bản</td>
-                            <td class="py-4 px-3 text-center font-medium">20</td>
-                            <td class="py-4 px-4 text-right whitespace-nowrap">200.000</td>
-                            <td class="py-4 px-4 text-right font-bold text-[#10243e] whitespace-nowrap">4.000.000</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-4 px-4 text-center font-semibold text-slate-500">2.2</td>
-                            <td class="py-4 px-4 font-bold text-[#10243e]">Sản xuất video loại A: video ngắn có nhân vật (30 đến 45 giây)</td>
-                            <td class="py-4 px-4 text-slate-600 leading-relaxed">Sử dụng nhân vật đại diện Công Minh diễn giải nhanh các khái niệm hoặc tình huống hỏi đáp ngắn, lồng tiếng và hiệu ứng chữ</td>
-                            <td class="py-4 px-4 text-slate-600">Video ngắn có nhân vật đặc trưng</td>
-                            <td class="py-4 px-3 text-center">Video</td>
-                            <td class="py-4 px-3 text-center font-medium">6</td>
-                            <td class="py-4 px-4 text-right whitespace-nowrap">820.000</td>
-                            <td class="py-4 px-4 text-right font-bold text-[#10243e] whitespace-nowrap">4.920.000</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-4 px-4 text-center font-semibold text-slate-500">2.4</td>
-                            <td class="py-4 px-4 font-bold text-[#10243e]">Sản xuất video loại B: tư liệu nguồn ngoài và chữ</td>
-                            <td class="py-4 px-4 text-slate-600 leading-relaxed">Khai thác tư liệu, hình ảnh, tin tức bên ngoài, biên tập chèn thông tin chữ chuyển động, giọng đọc phân tích góc nhìn, dựng nhịp nhanh</td>
-                            <td class="py-4 px-4 text-slate-600">Video dựng gọn, bám sát tin tức nhanh</td>
-                            <td class="py-4 px-3 text-center">Video</td>
-                            <td class="py-4 px-3 text-center font-medium">10</td>
-                            <td class="py-4 px-4 text-right whitespace-nowrap">615.000</td>
-                            <td class="py-4 px-4 text-right font-bold text-[#10243e] whitespace-nowrap">6.150.000</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-4 px-4 text-center font-semibold text-slate-500">2.5</td>
-                            <td class="py-4 px-4 font-bold text-[#10243e]">Quản trị fanpage</td>
-                            <td class="py-4 px-4 text-slate-600 leading-relaxed">Bài viết fanpage nội dung dạng bài đọc hoặc ảnh thông tin bổ trợ cho tuyến bài video. Đăng bài đúng khung giờ, trực phản hồi bình luận và tin nhắn, chuyển thông tin khách hàng tiềm năng về Văn phòng, lập báo cáo hiệu quả.</td>
-                            <td class="py-4 px-4 text-slate-600">10 bài viết hoàn chỉnh và 16 bài video</td>
-                            <td class="py-4 px-3 text-center">Bài</td>
-                            <td class="py-4 px-3 text-center font-medium">26</td>
-                            <td class="py-4 px-4 text-right whitespace-nowrap">200.000</td>
-                            <td class="py-4 px-4 text-right font-bold text-[#10243e] whitespace-nowrap">5.200.000</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-4 px-4 text-center font-semibold text-slate-500">2.6</td>
-                            <td class="py-4 px-4 font-bold text-[#10243e]">Nhân sự dựng phim</td>
-                            <td class="py-4 px-4 text-slate-600 leading-relaxed">Chịu trách nhiệm cắt ghép, điều chỉnh video theo kịch bản và yêu cầu, đúng kế hoạch sản xuất</td>
-                            <td class="py-4 px-4 text-slate-600">Các video theo kịch bản, quy trình và kế hoạch sản xuất</td>
-                            <td class="py-4 px-3 text-center">Tháng</td>
-                            <td class="py-4 px-3 text-center font-medium">1</td>
-                            <td class="py-4 px-4 text-right whitespace-nowrap">7.500.000</td>
-                            <td class="py-4 px-4 text-right font-bold text-[#10243e] whitespace-nowrap">7.500.000</td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="py-4 px-4 text-center font-semibold text-slate-500">2.7</td>
-                            <td class="py-4 px-4 font-bold text-[#10243e]">Nhân sự giám sát chất lượng và điều phối sản xuất</td>
-                            <td class="py-4 px-4 text-slate-600 leading-relaxed">Kiểm duyệt tính chuẩn xác của video, điều phối tiến độ kịch bản, thiết kế, dựng phim đảm bảo chất lượng đầu ra đồng nhất</td>
-                            <td class="py-4 px-4 text-slate-600">Đúng quy trình, số lượng và thời hạn</td>
-                            <td class="py-4 px-3 text-center">Tháng</td>
-                            <td class="py-4 px-3 text-center font-medium">1</td>
-                            <td class="py-4 px-4 text-right whitespace-nowrap">4.000.000</td>
-                            <td class="py-4 px-4 text-right font-bold text-[#10243e] whitespace-nowrap">4.000.000</td>
-                        </tr>
+                    <tbody class="divide-y divide-slate-200 text-sm text-slate-700" id="gd2-tbody">
                     </tbody>
                     <tfoot>
                         <tr class="bg-[#f8f7f4] border-t-2 border-[#10243e]/20">
                             <td colspan="7" class="py-4 px-4 text-right font-bold text-[#10243e] text-base uppercase">
                                 Tổng chi phí giai đoạn 2 (1 tháng)
                             </td>
-                            <td class="py-4 px-4 text-right font-black text-[#10243e] text-lg whitespace-nowrap">
-                                31.770.000 đ
+                            <td class="py-4 px-4 text-right font-black text-[#10243e] text-lg whitespace-nowrap" id="gd2-footer-total">
+                                29.510.000 đ
                             </td>
                         </tr>
                     </tfoot>
@@ -388,16 +185,216 @@
             </div>
         </section>
 
-        <!-- KÊNH NỘI DUNG THAM KHẢO MẪU -->
+        <!-- PHẦN CUỐI 1: LÀM RÕ CÁC GIAI ĐOẠN (KHÔNG CÓ GIÁ TRONG BẢNG TỔNG KẾT LỘ TRÌNH) -->
+        <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none">
+            <div class="px-6 sm:px-8 py-5 bg-[#10243e] text-white">
+                <span class="text-xs font-semibold uppercase tracking-widest text-[#d4af37]">Lộ trình triển khai tổng thể</span>
+                <h3 class="text-lg sm:text-xl font-bold">LÀM RÕ CÁC GIAI ĐOẠN THỰC HIỆN (91 NGÀY)</h3>
+            </div>
+            <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="p-5 rounded-xl bg-blue-50/70 border border-blue-200">
+                    <p class="text-xs font-bold uppercase tracking-wider text-blue-900">Tháng 1 (Ngày 1 đến 30)</p>
+                    <h4 class="text-base font-bold text-[#10243e] mt-1">Giai đoạn 1: Xây dựng chiến lược và vận hành trang</h4>
+                    <ul class="mt-3 space-y-1.5 text-sm text-slate-700 list-disc pl-4">
+                        <li>Nghiên cứu thị trường và khán giả mục tiêu</li>
+                        <li>Xây dựng chiến lược nội dung, hồ sơ và tạo hình nhân vật</li>
+                        <li>Thiết lập fanpage, sản xuất video tin tức và bài viết nền</li>
+                    </ul>
+                </div>
+                <div class="p-5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-900">Tháng 2 (Ngày 31 đến 60)</p>
+                    <h4 class="text-base font-bold text-[#10243e] mt-1">Giai đoạn 2: Đưa nhân vật vào nội dung và chạy thử quảng cáo</h4>
+                    <ul class="mt-3 space-y-1.5 text-sm text-slate-700 list-disc pl-4">
+                        <li>Lập kế hoạch và viết kịch bản chi tiết theo tháng</li>
+                        <li>Sản xuất video ngắn có nhân vật đại diện Công Minh</li>
+                        <li>Chạy thử nghiệm quảng cáo tăng tiếp cận và sàng lọc khách hàng</li>
+                    </ul>
+                </div>
+                <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-200">
+                    <p class="text-xs font-bold uppercase tracking-wider text-amber-900">Tháng 3 (Ngày 61 đến 91)</p>
+                    <h4 class="text-base font-bold text-[#10243e] mt-1">Giai đoạn 3: Tối ưu và mở rộng hiệu quả</h4>
+                    <ul class="mt-3 space-y-1.5 text-sm text-slate-700 list-disc pl-4">
+                        <li>Đánh giá số liệu tháng 2, tối ưu nội dung có tương tác cao</li>
+                        <li>Duy trì sản xuất đều đặn video nhân vật và bài viết chuyên môn</li>
+                        <li>Tối ưu ngân sách quảng cáo và tổng kết báo cáo 3 tháng</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHẦN CUỐI 2: CHI PHÍ CHO TỪNG GIAI ĐOẠN VÀ TIẾN ĐỘ THANH TOÁN -->
+        <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none">
+            <div class="px-6 sm:px-8 py-5 bg-[#10243e] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-[#d4af37]">Tổng hợp tài chính</span>
+                    <h3 class="text-lg sm:text-xl font-bold">CHI PHÍ CHO TỪNG GIAI ĐOẠN</h3>
+                </div>
+                <div class="text-sm sm:text-base font-semibold text-[#d4af37]" id="summary-avg-month">
+                    Trung bình: 32.339.667 VNĐ/tháng
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm uppercase tracking-wider border-b border-slate-200">
+                            <th class="py-4 px-5 font-bold min-w-[220px]">Giai đoạn triển khai</th>
+                            <th class="py-4 px-5 font-bold text-center">Thời gian</th>
+                            <th class="py-4 px-5 font-bold text-right">Phí dịch vụ (VNĐ)</th>
+                            <th class="py-4 px-5 font-bold text-right">Ngân sách quảng cáo (VNĐ)</th>
+                            <th class="py-4 px-5 font-bold text-right">Tổng cộng (VNĐ)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-sm sm:text-base text-slate-700" id="summary-tbody">
+                    </tbody>
+                    <tfoot>
+                        <tr class="bg-[#f8f7f4] border-t-2 border-[#10243e]/20">
+                            <td class="py-4 px-5 font-bold text-[#10243e] text-base uppercase">TỔNG CỘNG TOÀN DỰ ÁN</td>
+                            <td class="py-4 px-5 text-center font-semibold text-[#10243e]">3 tháng (91 ngày)</td>
+                            <td class="py-4 px-5 text-right font-bold text-[#10243e] whitespace-nowrap" id="summary-grand-service">77.019.000</td>
+                            <td class="py-4 px-5 text-right font-bold text-[#10243e] whitespace-nowrap" id="summary-grand-ads">20.000.000</td>
+                            <td class="py-4 px-5 text-right font-black text-[#10243e] text-lg whitespace-nowrap" id="summary-grand-total">97.019.000 đ</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <!-- 3 cột mốc thanh toán -->
+            <div class="p-6 sm:p-8 bg-slate-50 border-t border-slate-200">
+                <h4 class="font-serif-title text-base sm:text-lg font-bold text-[#10243e] mb-4">Tiến độ thanh toán theo 3 cột mốc (20 / 50 / 30)</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-xl bg-white border border-slate-200">
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-[#10243e] text-[#d4af37] text-xs font-bold">Đợt 1: 20%</span>
+                        <p class="text-sm text-slate-700 mt-2">Thanh toán ngay sau khi ký hợp đồng để triển khai Giai đoạn 1 (xây dựng chiến lược và thiết kế nhân vật).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white border border-slate-200">
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-[#10243e] text-[#d4af37] text-xs font-bold">Đợt 2: 50%</span>
+                        <p class="text-sm text-slate-700 mt-2">Thanh toán sau khi nghiệm thu Giai đoạn 1 và chuyển sang sản xuất video nhân vật, chạy quảng cáo thử nghiệm.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white border border-slate-200">
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-[#10243e] text-[#d4af37] text-xs font-bold">Đợt 3: 30%</span>
+                        <p class="text-sm text-slate-700 mt-2">Thanh toán phần còn lại khi hoàn tất tối ưu, bàn giao báo cáo và toàn bộ tài nguyên dự án.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
     </main>
 
+    <!-- Cửa sổ phát video YouTube trực tiếp -->
+    <div id="video-modal" class="no-print fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#10243e] rounded-2xl border-2 border-[#b48a3e] w-full max-w-3xl overflow-hidden shadow-2xl">
+            <div class="px-5 py-3.5 flex items-center justify-between border-b border-slate-700">
+                <h4 class="text-white font-bold text-base" id="video-modal-title">Video mẫu tham khảo</h4>
+                <div class="flex items-center space-x-3">
+                    <a id="video-modal-ext" href="#" target="_blank" rel="noopener noreferrer" class="text-xs text-[#d4af37] hover:underline font-semibold">Mở trên YouTube</a>
+                    <button onclick="closeVideoModal()" class="text-slate-300 hover:text-white text-xl font-bold px-2 cursor-pointer">&times;</button>
+                </div>
+            </div>
+            <div class="relative w-full aspect-video bg-black">
+                <iframe id="video-iframe" class="w-full h-full" src="" title="Video mẫu YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
     <footer class="bg-[#10243e] text-slate-300 py-8 mt-8 border-t border-[#b48a3e]/40">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
             <p>&copy; 2026 Báo giá dịch vụ truyền thông Văn phòng Công Minh.</p>
             <p class="text-[#d4af37] font-medium">Minh bạch, chuẩn mực và hiệu quả</p>
         </div>
     </footer>
 
+    <script>
+        const PACKAGES = [{"name": "Gói 1: Cơ bản", "subtitle": "Khởi tạo kênh, nhân vật 2D tối giản và video ngắn cơ bản", "videoId": "GzvK6qK7i5Y", "videoUrl": "https://www.youtube.com/watch?v=GzvK6qK7i5Y", "budget": "97,019,000", "progress": "91 ngày (3 tháng)", "payment": "20 / 50 / 30", "gd1Total": "17,999,000", "gd2Total": "29,510,000", "gd1Items": [{"stt": "1.1", "name": "Nghiên cứu thị trường và khán giả mục tiêu", "desc": "Phân tích nhóm khách hàng mục tiêu, khảo sát cách tiếp cận", "time": "7 ngày", "output": "1 báo cáo nghiên cứu thị trường và chân dung khán giả", "qty": "1", "price": "800,000", "total": "800,000"}, {"stt": "1.2", "name": "Chiến lược nội dung và lộ trình xây kênh (fanpage Facebook + kênh YouTube)", "desc": "Xây dựng định vị thương hiệu Công Minh, phân bổ các tuyến nội dung, lập kế hoạch tăng trưởng 3 tháng cho fanpage và định hướng mở rộng YouTube.", "time": "7 ngày", "output": "1 tài liệu chiến lược nội dung và kế hoạch triển khai đa kênh", "qty": "1", "price": "1,000,000", "total": "1,000,000"}, {"stt": "1.3", "name": "Xây dựng hồ sơ nhân vật và thế giới quan", "desc": "Định hình tính cách nhân vật đại diện, xây dựng bối cảnh, hệ thống nhân vật vệ tinh, quy tắc ngôn ngữ", "time": "5 ngày", "output": "1 hồ sơ nhân vật và thế giới quan", "qty": "1", "price": "1,000,000", "total": "1,000,000"}, {"stt": "1.4", "name": "Thiết kế tạo hình nhân vật", "desc": "Thiết kế tạo hình 2D tối giản dễ diễn hoạt; bao gồm 03 góc nhìn, 06 biểu cảm đặc trưng và bộ vật phẩm nhận diện (túi đựng máy in di động, trang phục, logo Công Minh). Bàn giao file gốc.", "time": "7 ngày", "output": "1 bộ file thiết kế nhân vật và hệ thống biểu cảm", "qty": "1", "price": "2,964,000", "total": "2,964,000"}, {"stt": "1.5", "name": "Thiết lập và tối ưu fanpage", "desc": "Thiết kế ảnh đại diện, ảnh bìa, cài đặt thông tin giới thiệu, kêu gọi hành động (CTA)", "time": "4 ngày", "output": "kênh truyền thông Facebook hoàn thiện nhận diện", "qty": "1", "price": "800,000", "total": "800,000"}, {"stt": "1.6", "name": "Sản xuất video Loại B: tư liệu source ngoài + text", "desc": "Khai thác tư liệu, hình ảnh, tin tức bên ngoài, biên tập chèn thông tin text motion, giọng đọc phân tích góc nhìn, dựng nhịp nhanh", "time": "30 ngày", "output": "video edit gọn, bắt trend nhanh", "qty": "9", "price": "615,000", "total": "5,535,000"}, {"stt": "1.7", "name": "Quản trị fanpage", "desc": "Bài viết fanpage nội dung dạng bài đọc/infographic bổ trợ cho tuyến bài video\nĐăng bài đúng khung giờ fanpage, trực phản hồi bình luận/tin nhắn", "time": "30 ngày", "output": "12 bài viết hoàn chỉnh", "qty": "12", "price": "200,000", "total": "2,400,000"}, {"stt": "1.8", "name": "Giám sát chuyên môn và điều phối Giai đoạn Chiến lược", "desc": "Quản lý tiến độ toàn bộ giai đoạn 1; tổ chức họp rà soát chuyên môn, nghiệm thu chất lượng tài liệu và thiết kế", "time": "30 ngày", "output": "-", "qty": "1", "price": "3,500,000", "total": "3,500,000"}], "gd2Items": [{"stt": "2.1", "name": "Lập kế hoạch Content và Viết kịch bản chi tiết", "desc": "Lập bảng kế hoạch chủ đề tháng, nghiên cứu tình huống thực tế, chi tiết hóa kịch bản video và tuyến bài post", "output": "Kế hoạch tháng + 20 kịch bản chi tiết", "unit": "kịch bản", "qty": "20", "price": "200,000", "total": "4,000,000"}, {"stt": "2.2", "name": "Sản xuất video loại A: video ngắn có nhân vật (30–45s)", "desc": "Sử dụng nhân vật đại diện Công Minh diễn giải nhanh các khái niệm hoặc tình huống hỏi đáp ngắn, lồng tiếng và hiệu ứng chữ", "output": "Video ngắn có nhân vật đặc trưng", "unit": "video", "qty": "6", "price": "790,000", "total": "4,740,000"}, {"stt": "2.4", "name": "Sản xuất video Loại B: tư liệu source ngoài + text", "desc": "Khai thác tư liệu, hình ảnh, tin tức bên ngoài, biên tập chèn thông tin text motion, giọng đọc phân tích góc nhìn, dựng nhịp nhanh", "output": "video edit gọn, bắt trend nhanh", "unit": "video", "qty": "10", "price": "615,000", "total": "6,150,000"}, {"stt": "2.5", "name": "Quản trị fanpage", "desc": "Bài viết fanpage nội dung dạng bài đọc/infographic bổ trợ cho tuyến bài video<br>Đăng bài đúng khung giờ fanpage, trực phản hồi bình luận/tin nhắn, dẫn lead về sale gửi về Văn phòng<br>Lập báo cáo hiệu quả", "output": "10 bài viết hoàn chỉnh<br>16 bài video", "unit": "bài", "qty": "26", "price": "120,000", "total": "3,120,000"}, {"stt": "2.6", "name": "Nhân sự editor", "desc": "Chịu tránh nhiệm cắt ghép, điều chỉnh video theo kịch bản và yêu cầu, đúng kế hoạch sản xuất", "output": "các video theo kịch bản, quy trình và kế hoạch sản xuất", "unit": "tháng", "qty": "1", "price": "7,500,000", "total": "7,500,000"}, {"stt": "2.7", "name": "Nhân sự giám sát chất lượng và điều phối sản xuất", "desc": "Kiểm duyệt tính chuẩn xác của video, điều phối tiến độ kịch bản, thiết kế, dựng phim đảm bảo chất lượng đầu ra đồng nhất", "output": "Đúng quy trình, số lượng và deadline", "unit": "tháng", "qty": "1", "price": "4,000,000", "total": "4,000,000"}], "summaryRows": [{"phase": "GĐ 1: Xây dựng chiến lược + Vận hành page", "time": "1 tháng", "service": "17,999,000", "ads": "0", "total": "17,999,000"}, {"phase": "GĐ 2: Đưa nhân vật vào nội dung và chạy thử quảng cáo", "time": "1 tháng", "service": "29,510,000", "ads": "10,000,000", "total": "39,510,000"}, {"phase": "GĐ 2: Tối ưu", "time": "1 tháng", "service": "29,510,000", "ads": "10,000,000", "total": "39,510,000"}], "grandService": "77,019,000", "grandAds": "20,000,000", "grandTotal": "97,019,000", "avgMonth": "32,339,667"}, {"name": "Gói 2: Tiêu chuẩn", "subtitle": "Nâng cấp phân tích đối thủ, nhân vật 5 góc nhìn và tăng sản lượng video", "videoId": "LtXfubytYPc", "videoUrl": "https://www.youtube.com/watch?v=LtXfubytYPc", "budget": "120,514,600", "progress": "91 ngày (3 tháng)", "payment": "20 / 50 / 30", "gd1Total": "19,824,600", "gd2Total": "40,345,000", "gd1Items": [{"stt": "1.1", "name": "Nghiên cứu thị trường và khán giả mục tiêu", "desc": "Toàn bộ tiêu chuẩn gói cơ bản, bổ sung phân tích đối thủ cạnh tranh trực tiếp và xây dựng ma trận từ khóa tìm kiếm", "time": "7 ngày", "output": "1 báo cáo nghiên cứu thị trường và chân dung khán giả", "qty": "1", "price": "1,120,000", "total": "1,120,000"}, {"stt": "1.2", "name": "Chiến lược nội dung và lộ trình xây kênh (fanpage Facebook + kênh YouTube)", "desc": "Xây dựng định vị thương hiệu Công Minh, phân bổ các tuyến nội dung, lập kế hoạch tăng trưởng 3 tháng cho fanpage và định hướng mở rộng YouTube.", "time": "7 ngày", "output": "1 tài liệu chiến lược nội dung và kế hoạch triển khai đa kênh", "qty": "1", "price": "1,000,000", "total": "1,000,000"}, {"stt": "1.3", "name": "Xây dựng hồ sơ nhân vật và thế giới quan", "desc": "Định hình tính cách nhân vật đại diện, xây dựng bối cảnh, hệ thống nhân vật vệ tinh, quy tắc ngôn ngữ", "time": "5 ngày", "output": "1 hồ sơ nhân vật và thế giới quan", "qty": "1", "price": "1,000,000", "total": "1,000,000"}, {"stt": "1.4", "name": "Thiết kế tạo hình nhân vật", "desc": "Toàn bộ tiêu chuẩn gói cơ bản. Nâng cấp bộ tạo hình nhân vật chính lên 5 góc nhìn, 10 biểu cảm và 2 bộ trang phục", "time": "7 ngày", "output": "1 bộ file thiết kế nhân vật và hệ thống biểu cảm", "qty": "1", "price": "4,149,600", "total": "4,149,600"}, {"stt": "1.5", "name": "Thiết lập và tối ưu fanpage", "desc": "Toàn bộ tiêu chuẩn gói cơ bản. Tối ưu mô tả chuẩn SEO, cấu trúc album/danh sách phát theo từng nghiệp vụ", "time": "4 ngày", "output": "kênh truyền thông Facebook hoàn thiện nhận diện", "qty": "1", "price": "1,120,000", "total": "1,120,000"}, {"stt": "1.6", "name": "Sản xuất video Loại B: tư liệu source ngoài + text", "desc": "Khai thác tư liệu, hình ảnh, tin tức bên ngoài, biên tập chèn thông tin text motion, giọng đọc phân tích góc nhìn, dựng nhịp nhanh", "time": "30 ngày", "output": "video edit gọn, bắt trend nhanh", "qty": "9", "price": "615,000", "total": "5,535,000"}, {"stt": "1.7", "name": "Quản trị fanpage", "desc": "Bài viết fanpage nội dung dạng bài đọc/infographic bổ trợ cho tuyến bài video\nĐăng bài đúng khung giờ fanpage, trực phản hồi bình luận/tin nhắn", "time": "30 ngày", "output": "12 bài viết hoàn chỉnh", "qty": "12", "price": "200,000", "total": "2,400,000"}, {"stt": "1.8", "name": "Giám sát chuyên môn và điều phối Giai đoạn Chiến lược", "desc": "Quản lý tiến độ toàn bộ giai đoạn 1; tổ chức họp rà soát chuyên môn, nghiệm thu chất lượng tài liệu và thiết kế", "time": "30 ngày", "output": "-", "qty": "1", "price": "3,500,000", "total": "3,500,000"}], "gd2Items": [{"stt": "2.1", "name": "Lập kế hoạch Content và Viết kịch bản chi tiết", "desc": "Toàn bộ tiêu chuẩn gói cơ bản. Khai thác các tình huống pháp lý thực tế theo cấu trúc kể chuyện có cao trào", "output": "Kế hoạch tháng + 20 kịch bản chi tiết", "unit": "kịch bản", "qty": "20", "price": "300,000", "total": "6,000,000"}, {"stt": "2.2", "name": "Sản xuất video loại A: video ngắn có nhân vật (30–45s)", "desc": "Toàn bộ tiêu chuẩn gói cơ bản. Nhân vật chuyển động 2D mượt mà hơn, nhiều hơn 1 bộ phận có thể cử động", "output": "Video ngắn có nhân vật đặc trưng", "unit": "video", "qty": "7", "price": "1,185,000", "total": "8,295,000"}, {"stt": "2.4", "name": "Sản xuất video Loại B: tư liệu source ngoài + text", "desc": "Toàn bộ tiêu chuẩn gói cơ bản. Nội dung có dựng đối thoại tình huống, có ít nhất 2 nhân vật đối thoại", "output": "video edit gọn, bắt trend nhanh", "unit": "video", "qty": "12", "price": "922,500", "total": "11,070,000"}, {"stt": "2.5", "name": "Quản trị fanpage", "desc": "Bài viết fanpage nội dung dạng bài đọc/infographic bổ trợ cho tuyến bài video<br>Đăng bài đúng khung giờ fanpage, trực phản hồi bình luận/tin nhắn, dẫn lead về sale gửi về Văn phòng<br>Lập báo cáo hiệu quả", "output": "10 bài viết hoàn chỉnh<br>19 bài video", "unit": "bài", "qty": "29", "price": "120,000", "total": "3,480,000"}, {"stt": "2.6", "name": "Nhân sự editor", "desc": "Chịu tránh nhiệm cắt ghép, điều chỉnh video theo kịch bản và yêu cầu, đúng kế hoạch sản xuất", "output": "các video theo kịch bản, quy trình và kế hoạch sản xuất", "unit": "tháng", "qty": "1", "price": "7,500,000", "total": "7,500,000"}, {"stt": "2.7", "name": "Nhân sự giám sát chất lượng và điều phối sản xuất", "desc": "Kiểm duyệt tính chuẩn xác của video, điều phối tiến độ kịch bản, thiết kế, dựng phim đảm bảo chất lượng đầu ra đồng nhất", "output": "Đúng quy trình, số lượng và deadline", "unit": "tháng", "qty": "1", "price": "4,000,000", "total": "4,000,000"}], "summaryRows": [{"phase": "GĐ 1: Xây dựng chiến lược + Vận hành page", "time": "1 tháng", "service": "19,824,600", "ads": "0", "total": "19,824,600"}, {"phase": "GĐ 2: Đưa nhân vật vào nội dung và chạy thử quảng cáo", "time": "1 tháng", "service": "40,345,000", "ads": "10,000,000", "total": "50,345,000"}, {"phase": "GĐ 2: Tối ưu", "time": "1 tháng", "service": "40,345,000", "ads": "10,000,000", "total": "50,345,000"}], "grandService": "100,514,600", "grandAds": "20,000,000", "grandTotal": "120,514,600", "avgMonth": "40,171,533"}, {"name": "Gói 3: Toàn diện", "subtitle": "Character Bible chuyên sâu, nhân bản giọng nói và sản xuất tối đa", "videoId": "gVhfwr84si0", "videoUrl": "https://www.youtube.com/watch?v=gVhfwr84si0", "budget": "173,764,520", "progress": "91 ngày (3 tháng)", "payment": "20 / 50 / 30", "gd1Total": "21,102,520", "gd2Total": "66,331,000", "gd1Items": [{"stt": "1.1", "name": "Nghiên cứu thị trường và khán giả mục tiêu", "desc": "Nghiên cứu chuyên sâu hành vi khách hàng B2B và B2C. Xây dựng bản đồ hành trình khách hàng", "time": "7 ngày", "output": "1 báo cáo nghiên cứu thị trường và chân dung khán giả", "qty": "1", "price": "1,344,000", "total": "1,344,000"}, {"stt": "1.2", "name": "Chiến lược nội dung và lộ trình xây kênh (fanpage Facebook + kênh YouTube)", "desc": "Xây dựng định vị thương hiệu Công Minh, phân bổ các tuyến nội dung, lập kế hoạch tăng trưởng 3 tháng cho fanpage và định hướng mở rộng YouTube.", "time": "7 ngày", "output": "1 tài liệu chiến lược nội dung và kế hoạch triển khai đa kênh", "qty": "1", "price": "1,000,000", "total": "1,000,000"}, {"stt": "1.3", "name": "Xây dựng hồ sơ nhân vật và thế giới quan", "desc": "Định hình tính cách nhân vật đại diện, xây dựng bối cảnh, hệ thống nhân vật vệ tinh, quy tắc ngôn ngữ", "time": "5 ngày", "output": "1 hồ sơ nhân vật và thế giới quan", "qty": "1", "price": "1,000,000", "total": "1,000,000"}, {"stt": "1.4", "name": "Thiết kế tạo hình nhân vật", "desc": "Xây dựng Character Bible toàn diện, 6 góc nhìn, 15 biểu cảm, hệ thống cử chỉ hành động phức tạp, 3 bối cảnh chi tiết, nhân bản giọng nói theo chất giọng đặc trưng", "time": "7 ngày", "output": "1 bộ file thiết kế nhân vật và hệ thống biểu cảm", "qty": "1", "price": "4,979,520", "total": "4,979,520"}, {"stt": "1.5", "name": "Thiết lập và tối ưu fanpage", "desc": "Toàn bộ tiêu chuẩn gói tiêu chuẩn. Setup rule trả lời tự động tin nhắn khách hàng", "time": "4 ngày", "output": "kênh truyền thông Facebook hoàn thiện nhận diện", "qty": "1", "price": "1,344,000", "total": "1,344,000"}, {"stt": "1.6", "name": "Sản xuất video Loại B: tư liệu source ngoài + text", "desc": "Khai thác tư liệu, hình ảnh, tin tức bên ngoài, biên tập chèn thông tin text motion, giọng đọc phân tích góc nhìn, dựng nhịp nhanh", "time": "30 ngày", "output": "video edit gọn, bắt trend nhanh", "qty": "9", "price": "615,000", "total": "5,535,000"}, {"stt": "1.7", "name": "Quản trị fanpage", "desc": "Bài viết fanpage nội dung dạng bài đọc/infographic bổ trợ cho tuyến bài video\nĐăng bài đúng khung giờ fanpage, trực phản hồi bình luận/tin nhắn", "time": "30 ngày", "output": "12 bài viết hoàn chỉnh", "qty": "12", "price": "200,000", "total": "2,400,000"}, {"stt": "1.8", "name": "Giám sát chuyên môn và điều phối Giai đoạn Chiến lược", "desc": "Quản lý tiến độ toàn bộ giai đoạn 1; tổ chức họp rà soát chuyên môn, nghiệm thu chất lượng tài liệu và thiết kế", "time": "30 ngày", "output": "-", "qty": "1", "price": "3,500,000", "total": "3,500,000"}], "gd2Items": [{"stt": "2.1", "name": "Lập kế hoạch Content và Viết kịch bản chi tiết", "desc": "Toàn bộ tiêu chuẩn gói cơ bản. Phản ứng nhanh đối với các vụ việc thời sự nóng để đón đầu lưu lượng tìm kiếm", "output": "Kế hoạch tháng + 20 kịch bản chi tiết", "unit": "kịch bản", "qty": "20", "price": "540,000", "total": "10,800,000"}, {"stt": "2.2", "name": "Sản xuất video loại A: video ngắn có nhân vật (30–45s)", "desc": "Toàn bộ tiêu chuẩn gói tiêu chuẩn. Footage có chiều sâu ánh sáng, hiệu ứng chuyển cảnh mượt", "output": "Video ngắn có nhân vật đặc trưng", "unit": "video", "qty": "8", "price": "2,133,000", "total": "17,064,000"}, {"stt": "2.4", "name": "Sản xuất video Loại B: tư liệu source ngoài + text", "desc": "Toàn bộ tiêu chuẩn gói tiêu chuẩn. Kể chuyện giải mã hồ sơ thực tế với kịch bản nhiều lớp, đồ họa mô phỏng sơ đồ trực quan", "output": "video edit gọn, bắt trend nhanh", "unit": "video", "qty": "14", "price": "1,660,500", "total": "23,247,000"}, {"stt": "2.5", "name": "Quản trị fanpage", "desc": "Bài viết fanpage nội dung dạng bài đọc/infographic bổ trợ cho tuyến bài video<br>Đăng bài đúng khung giờ fanpage, trực phản hồi bình luận/tin nhắn, dẫn lead về sale gửi về Văn phòng<br>Lập báo cáo hiệu quả", "output": "9 bài viết hoàn chỉnh<br>22 bài video", "unit": "bài", "qty": "31", "price": "120,000", "total": "3,720,000"}, {"stt": "2.6", "name": "Nhân sự editor", "desc": "Chịu tránh nhiệm cắt ghép, điều chỉnh video theo kịch bản và yêu cầu, đúng kế hoạch sản xuất", "output": "các video theo kịch bản, quy trình và kế hoạch sản xuất", "unit": "tháng", "qty": "1", "price": "7,500,000", "total": "7,500,000"}, {"stt": "2.7", "name": "Nhân sự giám sát chất lượng và điều phối sản xuất", "desc": "Kiểm duyệt tính chuẩn xác của video, điều phối tiến độ kịch bản, thiết kế, dựng phim đảm bảo chất lượng đầu ra đồng nhất", "output": "Đúng quy trình, số lượng và deadline", "unit": "tháng", "qty": "1", "price": "4,000,000", "total": "4,000,000"}], "summaryRows": [{"phase": "GĐ 1: Xây dựng chiến lược + Vận hành page", "time": "1 tháng", "service": "21,102,520", "ads": "0", "total": "21,102,520"}, {"phase": "GĐ 2: Đưa nhân vật vào nội dung và chạy thử quảng cáo", "time": "1 tháng", "service": "66,331,000", "ads": "10,000,000", "total": "76,331,000"}, {"phase": "GĐ 2: Tối ưu", "time": "1 tháng", "service": "66,331,000", "ads": "10,000,000", "total": "76,331,000"}], "grandService": "153,764,520", "grandAds": "20,000,000", "grandTotal": "173,764,520", "avgMonth": "57,921,507"}];
+        let activeIndex = 0;
+
+        function renderTabs() {
+            const container = document.getElementById('package-tabs');
+            container.innerHTML = PACKAGES.map((pkg, idx) => {
+                const isActive = idx === activeIndex;
+                return `
+                    <button onclick="selectPackage(${idx})" class="text-left p-4 rounded-xl border-2 transition cursor-pointer ${isActive ? 'bg-[#10243e] text-white border-[#b48a3e] shadow-md' : 'bg-[#f8f7f4] text-[#10243e] border-slate-200 hover:border-[#b48a3e]'}">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold">${pkg.name}</span>
+                            <span class="text-xs font-semibold ${isActive ? 'text-[#d4af37]' : 'text-slate-500'}">${pkg.budget} đ</span>
+                        </div>
+                        <p class="text-xs mt-1.5 ${isActive ? 'text-slate-300' : 'text-slate-600'}">${pkg.subtitle}</p>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectPackage(idx) {
+            activeIndex = idx;
+            const pkg = PACKAGES[idx];
+
+            document.getElementById('active-pkg-badge').textContent = pkg.name;
+            document.getElementById('active-pkg-subtitle').textContent = pkg.subtitle;
+            document.getElementById('kpi-budget').textContent = pkg.budget + ' đ';
+            document.getElementById('kpi-progress').textContent = pkg.progress;
+            document.getElementById('kpi-payment').textContent = pkg.payment;
+
+            document.getElementById('gd1-header-total').textContent = 'Tổng cộng: ' + pkg.gd1Total + ' VNĐ';
+            document.getElementById('gd1-footer-total').textContent = pkg.gd1Total + ' đ';
+            document.getElementById('gd1-tbody').innerHTML = pkg.gd1Items.map(item => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="py-4 px-4 text-center font-semibold text-slate-500">${item.stt}</td>
+                    <td class="py-4 px-4 font-bold text-[#10243e]">${item.name}</td>
+                    <td class="py-4 px-4 text-slate-600 leading-relaxed">${item.desc}</td>
+                    <td class="py-4 px-4 text-center whitespace-nowrap">${item.time}</td>
+                    <td class="py-4 px-4 text-slate-600">${item.output}</td>
+                    <td class="py-4 px-3 text-center font-medium">${item.qty}</td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">${item.price}</td>
+                    <td class="py-4 px-4 text-right font-bold text-[#10243e] whitespace-nowrap">${item.total}</td>
+                </tr>
+            `).join('');
+
+            document.getElementById('gd2-header-total').textContent = 'Tổng cộng: ' + pkg.gd2Total + ' VNĐ/tháng';
+            document.getElementById('gd2-footer-total').textContent = pkg.gd2Total + ' đ';
+            document.getElementById('gd2-tbody').innerHTML = pkg.gd2Items.map(item => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="py-4 px-4 text-center font-semibold text-slate-500">${item.stt}</td>
+                    <td class="py-4 px-4 font-bold text-[#10243e]">${item.name}</td>
+                    <td class="py-4 px-4 text-slate-600 leading-relaxed">${item.desc}</td>
+                    <td class="py-4 px-4 text-slate-600">${item.output}</td>
+                    <td class="py-4 px-3 text-center">${item.unit}</td>
+                    <td class="py-4 px-3 text-center font-medium">${item.qty}</td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap">${item.price}</td>
+                    <td class="py-4 px-4 text-right font-bold text-[#10243e] whitespace-nowrap">${item.total}</td>
+                </tr>
+            `).join('');
+
+            document.getElementById('summary-avg-month').textContent = 'Trung bình: ' + pkg.avgMonth + ' VNĐ/tháng';
+            document.getElementById('summary-grand-service').textContent = pkg.grandService;
+            document.getElementById('summary-grand-ads').textContent = pkg.grandAds;
+            document.getElementById('summary-grand-total').textContent = pkg.grandTotal + ' đ';
+            document.getElementById('summary-tbody').innerHTML = pkg.summaryRows.map(row => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="py-4 px-5 font-bold text-[#10243e]">${row.phase}</td>
+                    <td class="py-4 px-5 text-center">${row.time}</td>
+                    <td class="py-4 px-5 text-right whitespace-nowrap">${row.service}</td>
+                    <td class="py-4 px-5 text-right whitespace-nowrap">${row.ads}</td>
+                    <td class="py-4 px-5 text-right font-bold text-[#10243e] whitespace-nowrap">${row.total}</td>
+                </tr>
+            `).join('');
+
+            renderTabs();
+        }
+
+        function openVideoModal() {
+            const pkg = PACKAGES[activeIndex];
+            document.getElementById('video-modal-title').textContent = 'Video mẫu tham khảo - ' + pkg.name;
+            document.getElementById('video-modal-ext').href = pkg.videoUrl;
+            document.getElementById('video-iframe').src = 'https://www.youtube.com/embed/' + pkg.videoId + '?autoplay=1';
+            document.getElementById('video-modal').classList.remove('hidden');
+        }
+
+        function closeVideoModal() {
+            document.getElementById('video-iframe').src = '';
+            document.getElementById('video-modal').classList.add('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => selectPackage(0));
+    </script>
 </body>
 </html>
